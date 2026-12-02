@@ -12,7 +12,10 @@ def pattern(path):
     return re.sub(r"\d+", "N", re.sub(r"/[^/]+/?$", "/*", path)) if path.count("/") > 1 else path
 
 
-def main(urls):
+DETAIL = re.compile(r"(followthebeat\.nl/festivals/[^/#]+/$|djguide\.nl/party\.p/\d+)")
+
+
+def main(urls, depth=0):
     http = Http(delay=1)
     for url in urls:
         print("=" * 80, "\n", url)
@@ -33,6 +36,14 @@ def main(urls):
         for m in re.findall(r'(https?://[^"\']+(?:api|graphql|json|ajax)[^"\']*)', html)[:10]:
             print("  api-achtig:", m)
         print("  tekst:", re.sub(r"\s+", " ", soup.get_text(" "))[:600])
+        if evs:
+            import json
+            print("  eerste event:", json.dumps(evs[0], ensure_ascii=False)[:1200])
+        if depth == 0:
+            det = [l for l in links if DETAIL.search(l)][:2]
+            if det:
+                print("  -> detailpagina's:", det)
+                main(det, depth=1)
 
 
 if __name__ == "__main__":

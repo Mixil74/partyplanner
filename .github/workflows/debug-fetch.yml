@@ -18,4 +18,4 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
-      - run: python -m scraper.debug_fetch ${{ github.event.inputs.urls || 'https://followthebeat.nl/agenda/genre/techno/ https://followthebeat.nl/ https://www.djguide.nl/ https://www.festivalinfo.nl/festivals/ https://partyflock.nl/' }}
+      - run: python -m scraper.debug_fetch ${{ github.event.inputs.urls || 'https://followthebeat.nl/provincies/ https://followthebeat.nl/genres/techno/ https://www.djguide.nl/events.p' }}
