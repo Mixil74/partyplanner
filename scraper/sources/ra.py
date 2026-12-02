@@ -47,9 +47,11 @@ def city_from_address(addr):
         return None
     m = re.search(r"\b\d{4}\s?[A-Z]{2}\b,?\s+([A-Za-z' .-]+)", addr)
     if m:
-        return m.group(1).split(",")[0].strip()
+        city = re.sub(r"\s*(the\s+)?(netherlands|nederland)$", "", m.group(1).split(",")[0].strip(), flags=re.I)
+        if city:
+            return city
     parts = [x.strip() for x in addr.split(",") if x.strip()]
-    parts = [x for x in parts if x.lower() not in ("netherlands", "nederland", "the netherlands")]
+    parts = [x for x in parts if x.lower() not in ("netherlands", "nederland", "the netherlands", "nl")]
     return parts[-1] if len(parts) > 1 else None
 
 
