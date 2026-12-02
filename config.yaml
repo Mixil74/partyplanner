@@ -23,8 +23,6 @@ ra:
       city: Eindhoven
     - slug: nl/thehague
       city: Den Haag
-    - slug: nl/groningen
-      city: Groningen
     - slug: nl/nijmegen
       city: Nijmegen
     - slug: nl/all
@@ -37,14 +35,18 @@ ra:
 #   kind          club of festival (standaard voor deze bron)
 #   venue/city/lat/lon  standaardlocatie, handig voor clubsites
 jsonld_sources:
+  # Uit: Partyflock weigert verzoeken van GitHub (403, run 2 dec 2026).
   - name: Partyflock
+    enabled: false
     kind: club
     listing_urls:
       - https://partyflock.nl/agenda
     follow: 'partyflock\.nl/party/\d+'
     max_details: 200
 
+  # Uit: pagina's laden, maar zonder JSON-LD of herkenbare links. Heeft een eigen parser nodig.
   - name: Follow the Beat
+    enabled: false
     kind: festival
     listing_urls:
       - https://followthebeat.nl/agenda/festivals/edm
@@ -65,9 +67,10 @@ jsonld_sources:
     follow: 'technoairlines\.com/event/[^/]+$'
     max_details: 150
 
+  # Uit: /agenda bestaat niet meer (404). Juiste url nog zoeken.
   - name: DJGuide
     kind: club
-    enabled: true
+    enabled: false
     listing_urls:
       - https://www.djguide.nl/agenda
     follow: 'djguide\.nl/(event|party|feest)[^?#]*\d'
@@ -75,7 +78,9 @@ jsonld_sources:
 
   # Voorbeeld clubsite. Veel clubs zetten hun agenda als JSON-LD op de site;
   # voeg ze zo toe. venue/city vullen gaten als de site die niet meegeeft.
+  # Uit: geen JSON-LD op de homepage. Shelter staat al op RA.
   - name: Shelter
+    enabled: false
     kind: club
     venue: Shelter
     city: Amsterdam

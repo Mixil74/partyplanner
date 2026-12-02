@@ -38,6 +38,21 @@ AREA_QUERIES = [
 ]
 
 
+VAGUE_AREAS = {"all", "netherlands", "nederland", "other", "elsewhere"}
+
+
+def city_from_address(addr):
+    """'Keizerstraat 101, 4811 HL, Breda, Netherlands' -> 'Breda'."""
+    if not addr:
+        return None
+    m = re.search(r"\b\d{4}\s?[A-Z]{2}\b,?\s+([A-Za-z' .-]+)", addr)
+    if m:
+        return m.group(1).split(",")[0].strip()
+    parts = [x.strip() for x in addr.split(",") if x.strip()]
+    parts = [x for x in parts if x.lower() not in ("netherlands", "nederland", "the netherlands")]
+    return parts[-1] if len(parts) > 1 else None
+
+
 def _headers(slug):
     return {
         "Content-Type": "application/json",
@@ -139,6 +154,9 @@ def scrape(http, cfg, log):
             if not st:
                 continue
             venue = ev.get("venue") or {}
+            city = (venue.get("area") or {}).get("name") or area.get("city")
+            if not city or city.lower() in VAGUE_AREAS:
+                city = city_from_address(venue.get("address"))
             loc = venue.get("location") or {}
             events.append(make_event(
                 title=ev.get("title"),
@@ -146,7 +164,7 @@ def scrape(http, cfg, log):
                 end=parse_dt(ev.get("endTime")),
                 venue=venue.get("name"),
                 address=venue.get("address"),
-                city=(venue.get("area") or {}).get("name") or area.get("city"),
+                city=city,
                 lat=loc.get("latitude"),
                 lon=loc.get("longitude"),
                 artists=[a.get("name") for a in ev.get("artists") or []],
