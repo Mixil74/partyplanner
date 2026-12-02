@@ -1,0 +1,36 @@
+# Kandidaat-bronnen: per club een of meer mogelijke agendapagina's.
+# De workflow "Kandidaten testen" probeert ze en meldt welke bruikbaar zijn.
+- {name: Bar Theo, city: Amsterdam, urls: [https://bartheo.nl/agenda, https://bartheo.nl, https://www.bartheo.nl, https://bartheo.com]}
+- {name: Toffler, city: Rotterdam, urls: [https://toffler.nl/agenda, https://toffler.nl]}
+- {name: Maassilo, city: Rotterdam, urls: [https://maassilo.com/agenda, https://maassilo.com]}
+- {name: BAR, city: Rotterdam, urls: [https://bar.nl/agenda, https://bar.nl]}
+- {name: Perron, city: Rotterdam, urls: [https://perron.nl/agenda, https://perron.nl]}
+- {name: Annabel, city: Rotterdam, urls: [https://annabel.nu/agenda, https://annabel.nu]}
+- {name: WORM, city: Rotterdam, urls: [https://worm.org/agenda, https://worm.org]}
+- {name: BASIS, city: Utrecht, urls: [https://basisutrecht.nl/agenda, https://basisutrecht.nl]}
+- {name: Tivoli Vredenburg, city: Utrecht, urls: [https://www.tivolivredenburg.nl/agenda/]}
+- {name: EKKO, city: Utrecht, urls: [https://ekko.nl/agenda, https://ekko.nl]}
+- {name: De Helling, city: Utrecht, urls: [https://dehelling.nl/agenda, https://dehelling.nl]}
+- {name: Effenaar, city: Eindhoven, urls: [https://www.effenaar.nl/agenda, https://www.effenaar.nl]}
+- {name: Paard, city: Den Haag, urls: [https://www.paard.nl/agenda, https://www.paard.nl]}
+- {name: PIP, city: Den Haag, urls: [https://pipdenhaag.nl/agenda, https://pipdenhaag.nl]}
+- {name: Paradigm, city: Groningen, urls: [https://paradigm-groningen.nl/agenda, https://paradigm-groningen.nl]}
+- {name: Vera, city: Groningen, urls: [https://www.vera-groningen.nl/programma, https://www.vera-groningen.nl]}
+- {name: Simplon, city: Groningen, urls: [https://simplon.nl/agenda, https://simplon.nl]}
+- {name: Doornroosje, city: Nijmegen, urls: [https://www.doornroosje.nl/agenda, https://www.doornroosje.nl]}
+- {name: "013", city: Tilburg, urls: [https://www.013.nl/programma, https://www.013.nl]}
+- {name: Mezz, city: Breda, urls: [https://www.mezz.nl/agenda, https://www.mezz.nl]}
+- {name: Willem Twee, city: Den Bosch, urls: [https://www.willem-twee.nl/agenda, https://www.willem-twee.nl]}
+- {name: Willemeen, city: Arnhem, urls: [https://willemeen.nl/agenda, https://willemeen.nl]}
+- {name: Luxor Live, city: Arnhem, urls: [https://www.luxorlive.nl/agenda, https://www.luxorlive.nl]}
+- {name: Patronaat, city: Haarlem, urls: [https://patronaat.nl/agenda, https://patronaat.nl]}
+- {name: Gebr. De Nobel, city: Leiden, urls: [https://gebrdenobel.nl/agenda, https://gebrdenobel.nl]}
+- {name: Hedon, city: Zwolle, urls: [https://www.hedon-zwolle.nl/agenda, https://www.hedon-zwolle.nl]}
+- {name: Atak, city: Enschede, urls: [https://www.atak.nl/agenda, https://www.atak.nl]}
+- {name: Metropool, city: Hengelo, urls: [https://www.metropool.nl/agenda, https://www.metropool.nl]}
+- {name: Muziekgieterij, city: Maastricht, urls: [https://www.muziekgieterij.nl/agenda, https://www.muziekgieterij.nl]}
+- {name: Victorie, city: Alkmaar, urls: [https://www.poppodiumvictorie.nl/agenda, https://www.poppodiumvictorie.nl]}
+- {name: Ruis, city: Alkmaar, urls: [https://ruisalkmaar.nl, https://www.ruis.nl]}
+- {name: Fluor, city: Amersfoort, urls: [https://fluor033.nl/agenda, https://fluor033.nl]}
+- {name: Burgerweeshuis, city: Deventer, urls: [https://www.burgerweeshuis.nl/agenda, https://www.burgerweeshuis.nl]}
+- {name: Neushoorn, city: Leeuwarden, urls: [https://www.neushoorn.nl/agenda, https://www.neushoorn.nl]}

@@ -56,6 +56,7 @@ def main():
     ap.add_argument("--city", default="")
     ap.add_argument("--kind", default="club", choices=["club", "festival"])
     ap.add_argument("--report", default="report.md")
+    ap.add_argument("--dry-run", action="store_true", help="alleen testen, config.yaml niet aanpassen")
     a = ap.parse_args()
 
     lines = []
@@ -101,8 +102,11 @@ def main():
                 block += ["    listing_urls:", f"      - {url}"]
                 if follow:
                     block += [f"    follow: '{follow}'", "    always_follow: true", "    max_details: 100"]
-                with open(CONFIG, "a", encoding="utf-8") as f:
-                    f.write("\n".join(block) + "\n")
+                if a.dry_run:
+                    print("BLOK:\n" + "\n".join(block))
+                else:
+                    with open(CONFIG, "a", encoding="utf-8") as f:
+                        f.write("\n".join(block) + "\n")
                 ex = usable[0]
                 log("")
                 log(f"Toegevoegd. Voorbeeld: **{ex['title']}** op {ex['date']}"
