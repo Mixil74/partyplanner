@@ -98,7 +98,7 @@ def make_event(**kw):
         "end": end.isoformat(timespec="minutes") if end and kw.get("has_time", True) else None,
         "venue": (kw.get("venue") or "").strip() or None,
         "address": (kw.get("address") or "").strip() or None,
-        "city": (kw.get("city") or "").strip() or None,
+        "city": clean_city(kw.get("city"), kw.get("venue")),
         "lat": kw.get("lat"),
         "lon": kw.get("lon"),
         "kind": kw.get("kind") or "club",
@@ -112,6 +112,25 @@ def make_event(**kw):
     if (end_date - start.date()).days >= 1 or "festival" in norm(ev["title"]):
         ev["kind"] = "festival"
     return ev
+
+
+def clean_city(city, venue=None):
+    """'Amsterdam 1043AN' -> 'Amsterdam'; 'Pier 14; Binnenstad Amsterdam; Netherlands' -> 'Amsterdam';
+    venue 'Ruis Alkmaar' with city 'Amsterdam' -> 'Alkmaar'."""
+    from .cities import lookup_city
+    c = (city or "").strip()
+    c = re.sub(r"\b\d{4}\s?[A-Za-z]{2}\b", "", c)
+    parts = [p.strip() for p in re.split(r"[;,]", c) if p.strip()]
+    parts = [p for p in parts if p.lower() not in ("netherlands", "nederland", "the netherlands", "nl")]
+    known = [lookup_city(p) or lookup_city(p.split()[-1]) for p in parts]
+    known = [k for k in known if k]
+    c = known[0][0] if known else (parts[-1] if parts else "")
+    # A venue named after its town ("Ruis Alkmaar") beats a vague region name.
+    if venue:
+        tail = lookup_city(venue.strip().split()[-1]) if venue.strip() else None
+        if tail and tail[0] != c and len(venue.split()) > 1:
+            c = tail[0]
+    return c.strip() or None
 
 
 def clean_url(u):

@@ -451,19 +451,6 @@
   "lon": 4.8747611,
   "q": "George Gershwinlaan 101, 1082 MT Amsterdam, Amsterdam"
  },
- "cruise terminal rotterdam|rotterdam": {
-  "city": "Rotterdam",
-  "how": "source",
-  "lat": 51.9058,
-  "lon": 4.486731
- },
- "cruise terminal|rotterdam": {
-  "city": null,
-  "how": "nominatim",
-  "lat": 51.9061149,
-  "lon": 4.487379,
-  "q": "Wilhelminakade 699, Rotterdam"
- },
  "de avenue|all": {
   "city": "All",
   "how": "source",
@@ -1512,10 +1499,6 @@
   "lon": 4.7457459,
   "q": "Ruigoord, Ruigoord 76, Amsterdam"
  },
- "ruis alkmaar|amsterdam": {
-  "miss": true,
-  "t": 1796226611.5996416
- },
  "shelter amsterdam|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
@@ -1606,18 +1589,6 @@
   "how": "source",
   "lat": 51.92,
   "lon": 4.47
- },
- "supperclub cruise|amsterdam": {
-  "city": "Amsterdam",
-  "how": "source",
-  "lat": 52.372658,
-  "lon": 4.894278
- },
- "supperclub cruise|pier 14 binnenstad amsterdam netherlands": {
-  "city": "Pier 14; Binnenstad Amsterdam; Netherlands",
-  "how": "source",
-  "lat": 52.372658,
-  "lon": 4.894278
  },
  "supperclub|amsterdam": {
   "city": "Amsterdam",

@@ -107,6 +107,10 @@ jsonld_sources:
     city: Deventer
     venue_url: https://www.burgerweeshuis.nl
     dance_only: true
+    follow: 'www\.burgerweeshuis\.nl/events/[^/?#]+/?$'
+    always_follow: true
+    max_details: 80
+    detail_ttl_days: 2
     listing_urls:
       - https://www.burgerweeshuis.nl
 
@@ -127,6 +131,10 @@ jsonld_sources:
     city: Nijmegen
     venue_url: https://www.doornroosje.nl/agenda
     dance_only: true
+    follow: 'www\.doornroosje\.nl/event/[^/?#]+/?$'
+    always_follow: true
+    max_details: 80
+    detail_ttl_days: 2
     listing_urls:
       - https://www.doornroosje.nl/agenda
 
@@ -137,6 +145,10 @@ jsonld_sources:
     city: Eindhoven
     venue_url: https://www.effenaar.nl/agenda
     dance_only: true
+    follow: 'www\.effenaar\.nl/agenda/[^/?#]+/?$'
+    always_follow: true
+    max_details: 80
+    detail_ttl_days: 2
     listing_urls:
       - https://www.effenaar.nl/agenda
 
@@ -147,6 +159,10 @@ jsonld_sources:
     city: Amersfoort
     venue_url: https://fluor033.nl
     dance_only: true
+    follow: 'fluor033\.nl/programma/[^/?#]+/?$'
+    always_follow: true
+    max_details: 80
+    detail_ttl_days: 2
     listing_urls:
       - https://fluor033.nl
 
@@ -157,6 +173,10 @@ jsonld_sources:
     city: Hengelo
     venue_url: https://www.metropool.nl/agenda
     dance_only: true
+    follow: 'www\.metropool\.nl/agenda/[^/?#]+/?$'
+    always_follow: true
+    max_details: 80
+    detail_ttl_days: 2
     listing_urls:
       - https://www.metropool.nl/agenda
 
@@ -177,5 +197,9 @@ jsonld_sources:
     city: Den Haag
     venue_url: https://www.paard.nl
     dance_only: true
+    follow: 'www\.paard\.nl/event/[^/?#]+/?$'
+    always_follow: true
+    max_details: 80
+    detail_ttl_days: 2
     listing_urls:
       - https://www.paard.nl
