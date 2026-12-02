@@ -117,3 +117,37 @@ def test_listing_expand_and_detail_cache():
     http.pages.pop("https://f.nl/festivals/fest/")  # second run must come from cache
     evs2 = jsonld.scrape_source(http, src, {"days_ahead": 30}, print, cache)
     assert [e["title"] for e in evs2] == ["Fest"]
+
+
+def test_geocoder_falls_back_to_town_and_retries_errors(tmp_path, monkeypatch):
+    import scraper.geo as geo
+    monkeypatch.setattr(geo.time, "sleep", lambda s: None)
+    answers = {}
+
+    class Resp:
+        def __init__(self, data, fail=False):
+            self.data, self.fail = data, fail
+        def raise_for_status(self):
+            if self.fail:
+                raise RuntimeError("503 first byte timeout")
+        def json(self):
+            return self.data
+
+    class Sess:
+        def get(self, url, params=None, **kw):
+            return answers.get(params["q"], Resp([]))
+
+    class H:
+        s = Sess()
+
+    g = geo.Geocoder(str(tmp_path / "v.json"), H(), "test", log=print)
+    answers["Julianadorp, Nederland"] = Resp([{"lat": "52.90", "lon": "4.73"}])
+    ev = {"venue": "Evenemententerrein Julianadorp", "city": "Julianadorp", "lat": None, "lon": None}
+    g.locate(ev)
+    assert ev["lat"] == 52.90 and ev.get("approx")
+
+    # Timeout on the venue lookup must not be cached as a miss.
+    answers["De Roost, Erp"] = Resp(None, fail=True)
+    ev2 = {"venue": "De Roost", "city": "Erp", "lat": None, "lon": None}
+    g.locate(ev2)
+    assert "de roost|erp" not in g.cache

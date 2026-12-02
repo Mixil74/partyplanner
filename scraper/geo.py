@@ -8,6 +8,7 @@ from .cities import lookup_city
 from .common import norm
 
 NOMINATIM = "https://nominatim.openstreetmap.org/search"
+MISS = {"miss": True}
 # Rough bounding box for NL + Flemish border region, to reject wrong matches.
 BBOX = (50.65, 3.2, 53.7, 7.3)
 
@@ -34,6 +35,7 @@ class Geocoder:
             json.dump(self.cache, f, ensure_ascii=False, indent=1, sort_keys=True)
 
     def _nominatim(self, q):
+        """Returns a hit dict, MISS when OSM really has nothing, or None on error/budget."""
         if self.used >= self.max:
             return None
         self.used += 1
@@ -48,9 +50,31 @@ class Geocoder:
                 lat, lon = float(res[0]["lat"]), float(res[0]["lon"])
                 if in_bbox(lat, lon):
                     return {"lat": lat, "lon": lon, "city": None, "how": "nominatim", "q": q}
+            return MISS
         except Exception as e:  # noqa: BLE001
             self.log(f"geocoder: {q!r} mislukt: {e}")
         return None
+
+    def _town(self, city):
+        """Centre of a town/village: built-in table, else cached Nominatim lookup."""
+        if not city:
+            return None
+        hit = lookup_city(city)
+        if hit:
+            return {"lat": hit[1], "lon": hit[2]}
+        key = f"|{norm(city)}"
+        cached = self.cache.get(key)
+        if cached and not cached.get("miss"):
+            return cached
+        if cached and cached.get("miss") and time.time() - cached.get("t", 0) < 14 * 86400:
+            return None
+        res = self._nominatim(f"{city}, Nederland")
+        if res is MISS:
+            res = self._nominatim(city)
+        if res is None:
+            return None  # error or budget: try again next run
+        self.cache[key] = {**res, "how": "town"} if res is not MISS else {"miss": True, "t": time.time()}
+        return None if res is MISS else res
 
     def locate(self, ev):
         """Fill ev lat/lon (+ city if missing). Sets ev['approx']=True for city-centre fallback."""
@@ -62,22 +86,36 @@ class Geocoder:
             return
         key = f"{norm(ev.get('venue'))}|{norm(ev.get('city'))}"
         hit = self.cache.get(key)
-        if hit is None and ev.get("venue"):
-            parts = [ev["venue"], ev.get("address"), ev.get("city")]
-            hit = self._nominatim(", ".join(p for p in parts if p))
-            if not hit and ev.get("address") and ev.get("city"):
-                hit = self._nominatim(f"{ev['address']}, {ev['city']}")
-            if not hit and ev.get("city"):
-                hit = self._nominatim(f"{ev['venue']}, {ev['city']}")
-            # Cache misses too, so we don't hammer Nominatim every day.
-            self.cache[key] = hit or {"miss": True}
+        stale_miss = hit and hit.get("miss") and time.time() - hit.get("t", 0) > 14 * 86400
+        if (hit is None or stale_miss) and ev.get("venue"):
+            queries = [", ".join(p for p in (ev["venue"], ev.get("address"), ev.get("city")) if p)]
+            if ev.get("address") and ev.get("city"):
+                queries.append(f"{ev['address']}, {ev['city']}")
+            if ev.get("city"):
+                queries.append(f"{ev['venue']}, {ev['city']}")
+            errored = False
+            hit = None
+            for q in dict.fromkeys(queries):
+                res = self._nominatim(q)
+                if res is None:
+                    errored = True
+                    break
+                if res is not MISS:
+                    hit = res
+                    break
+            if hit:
+                self.cache[key] = hit
+            elif not errored:
+                # A real miss: remember it for two weeks; errors are retried next run.
+                self.cache[key] = {"miss": True, "t": time.time()}
         if hit and not hit.get("miss"):
             ev["lat"], ev["lon"] = hit["lat"], hit["lon"]
             if not ev.get("city") and hit.get("city"):
                 ev["city"] = hit["city"]
             return
-        if city_hit:
-            ev["lat"], ev["lon"] = city_hit[1], city_hit[2]
+        town = self._town(ev.get("city"))
+        if town:
+            ev["lat"], ev["lon"] = town["lat"], town["lon"]
             ev["approx"] = True
 
     def _remember(self, ev, how):
