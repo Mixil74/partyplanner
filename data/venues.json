@@ -96,6 +96,12 @@
   "lat": 52.09289,
   "lon": 5.116801
  },
+ "beest boulders breda|breda": {
+  "city": "Breda",
+  "how": "source",
+  "lat": 51.595021,
+  "lon": 4.757285
+ },
  "benelux bar|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
