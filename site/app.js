@@ -5,7 +5,7 @@
   const DAYS_LONG = ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"];
   const MONTHS = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
 
-  const state = { date: null, place: null, radius: 25, club: true, fest: true, sel: null };
+  const state = { date: null, win: null, place: null, radius: 25, club: true, fest: true, sel: null };
   let EVENTS = [];
 
   // ---------- datums ----------
@@ -108,22 +108,38 @@
       .sort((a, b) => a.km - b.km || (a.start || "").localeCompare(b.start || ""));
   }
 
+  // Het zichtbare venster van 7 dagen bevat altijd de gekozen datum.
+  function fitWindow() {
+    const today = iso(partyToday());
+    if (!state.win || state.win < today) state.win = today;
+    const end = fromIso(state.win); end.setDate(end.getDate() + 6);
+    if (state.date < state.win || state.date > iso(end)) state.win = state.date;
+  }
+  function shiftWindow(days) {
+    const w = fromIso(state.win); w.setDate(w.getDate() + days);
+    const today = iso(partyToday());
+    state.win = iso(w) < today ? today : iso(w);
+    renderDays();
+  }
+
   function renderDays() {
-    const start = partyToday();
+    const start = fromIso(state.win);
+    const today = iso(partyToday());
     const out = [];
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < 7; i++) {
       const d = new Date(start); d.setDate(start.getDate() + i);
       const s = iso(d);
-      const top = i === 0 ? "vandaag" : i === 1 ? "morgen" : DAYS[d.getDay()];
-      out.push(`<button type="button" data-d="${s}" aria-pressed="${s === state.date}">${top}<small>${d.getDate()} ${MONTHS[d.getMonth()]}</small></button>`);
+      out.push(`<button type="button" data-d="${s}" class="${s === today ? "today" : ""}" aria-pressed="${s === state.date}" aria-label="${dayLabel(s)}">${DAYS[d.getDay()]}<small>${d.getDate()} ${MONTHS[d.getMonth()]}</small></button>`);
     }
     $("days").innerHTML = out.join("");
+    $("prevDays").disabled = state.win <= today;
     $("dateInput").value = state.date;
     $("dateInput").min = iso(partyToday());
     $("dateBig").textContent = dayLabel(state.date);
   }
 
   function render() {
+    fitWindow();
     renderDays();
     $("placeInput").value = state.place.name === "Mijn locatie" ? "" : state.place.name;
     $("placeInput").placeholder = state.place.name === "Mijn locatie" ? "Mijn locatie" : "Waar ben je? Bijv. Utrecht";
@@ -147,9 +163,9 @@
       if (w) w.onclick = () => { state.radius = bigger; render(); };
     } else {
       $("results").innerHTML = list.map((e) => `
-        <li class="ev ${e.kind === "festival" ? "fest" : ""}" data-id="${e.id}" data-v="${vkey(e)}" tabindex="0">
+        <li class="ev ${e.kind === "festival" ? "fest" : ""}" data-id="${e.id}" data-v="${vkey(e)}">
           <span class="time">${esc(timeCell(e))}</span>
-          <h2>${esc(e.title)}</h2>
+          <h2><a href="${esc(e.sources[0].url)}" target="_blank" rel="noopener">${esc(e.title)}</a></h2>
           <span class="km">${e.km < 1 ? "<1" : Math.round(e.km)} km</span>
           <span class="place">${esc([e.venue, e.city].filter(Boolean).join(", "))}${e.approx ? ' <span class="approx">(locatie bij benadering)</span>' : ""}</span>
           ${e.artists.length ? `<p class="lineup">${esc(e.artists.slice(0, 8).join(", "))}${e.artists.length > 8 ? ` en ${e.artists.length - 8} meer` : ""}</p>` : ""}
@@ -221,14 +237,15 @@
       () => { $("summary").textContent = "Locatie niet beschikbaar. Typ een plaats."; },
       { timeout: 10000 });
   });
+  // Klik op een event: eventpagina in een nieuw tabblad en de plek op de kaart tonen.
   $("results").addEventListener("click", (ev) => {
-    if (ev.target.closest("a")) return;
     const li = ev.target.closest(".ev");
-    if (li) select(li.dataset.v, false);
+    if (!li) return;
+    select(li.dataset.v, false);
+    if (!ev.target.closest("a")) window.open(li.querySelector("h2 a").href, "_blank", "noopener");
   });
-  $("results").addEventListener("keydown", (ev) => {
-    if (ev.key === "Enter" && ev.target.classList.contains("ev")) select(ev.target.dataset.v, false);
-  });
+  $("prevDays").addEventListener("click", () => shiftWindow(-7));
+  $("nextDays").addEventListener("click", () => shiftWindow(7));
 
   // ---------- start ----------
   (async () => {

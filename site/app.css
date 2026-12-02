@@ -29,11 +29,19 @@ a { color: inherit; }
   transform: rotate(-2deg); transform-origin: left bottom;
   text-shadow: 0 0 18px rgba(255, 79, 180, .35);
 }
-.days { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-.days button {
-  flex: 0 0 auto; border: 1px solid var(--line); background: transparent; color: var(--ink);
-  font: 600 18px/1 var(--display); padding: 8px 10px 7px; border-radius: 999px; cursor: pointer;
+.daynav { display: grid; grid-template-columns: 28px 1fr 28px; gap: 4px; align-items: center; }
+.step {
+  height: 44px; border: 0; background: transparent; color: var(--ink); cursor: pointer;
+  font: 800 30px/1 var(--display); padding: 0 0 4px; border-radius: 6px;
 }
+.step:hover:not(:disabled) { color: var(--stamp); }
+.step:disabled { color: var(--line); cursor: default; }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.days button {
+  min-width: 0; border: 1px solid var(--line); background: transparent; color: var(--ink);
+  font: 600 18px/1 var(--display); padding: 7px 0 6px; border-radius: 999px; cursor: pointer;
+}
+.days button.today { border-color: var(--stamp); }
 .days button small { display: block; font: 400 11px/1.2 var(--body); color: var(--mute); margin-top: 2px; }
 .days button[aria-pressed="true"] { background: var(--stamp); border-color: var(--stamp); color: var(--night); }
 .days button[aria-pressed="true"] small { color: var(--night); }
@@ -66,6 +74,9 @@ input[type="range"] { accent-color: var(--stamp); width: 100%; }
 .time { font: 600 22px/1.1 var(--display); color: var(--stamp); grid-row: span 3; }
 .fest .time { color: var(--sun); font-size: 15px; line-height: 1.2; }
 .ev h2 { margin: 0; font-size: 16px; line-height: 1.3; }
+.ev h2 a { text-decoration: none; }
+.ev:hover h2 a { text-decoration: underline; text-decoration-color: var(--stamp); text-underline-offset: 3px; }
+.ev h2 a::after { content: " ↗"; font-weight: 400; color: var(--mute); font-size: 13px; }
 .place { color: var(--mute); font-size: 14px; }
 .km { font-size: 14px; color: var(--ink); white-space: nowrap; align-self: start; padding-top: 2px; }
 .approx { color: var(--mute); }

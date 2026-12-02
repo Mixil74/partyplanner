@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Partykaart: wat is er te doen?</title>
+<title>Partyplanner: wat is er te doen?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -16,7 +16,11 @@
   <aside class="panel">
     <header class="search">
       <h1 class="date-big" id="dateBig">vandaag</h1>
-      <div class="days" id="days" role="group" aria-label="Kies een dag"></div>
+      <div class="daynav">
+        <button type="button" id="prevDays" class="step" aria-label="Vorige week">‹</button>
+        <div class="days" id="days" role="group" aria-label="Kies een dag"></div>
+        <button type="button" id="nextDays" class="step" aria-label="Volgende week">›</button>
+      </div>
       <label class="date-pick">Andere datum
         <input type="date" id="dateInput">
       </label>

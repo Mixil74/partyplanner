@@ -1,4 +1,4 @@
-# Partykaart NL
+# Partyplanner
 
 Kies een datum en een plek, en zie welke clubnachten en dancefestivals er binnen
 een straal te doen zijn. De agenda wordt twee keer per dag automatisch opgehaald
@@ -29,7 +29,7 @@ misging. Daar kijk je als eerste als een bron 0 oplevert.
 ## Online zetten (GitHub, gratis)
 
 1. Maak een account op github.com als je dat nog niet hebt.
-2. Maak een nieuwe **openbare** repository, bijvoorbeeld `partykaart`.
+2. Maak een nieuwe **openbare** repository, bijvoorbeeld `partyplanner`.
    GitHub Pages en onbeperkt Actions zijn alleen gratis bij openbare repo's.
    De site krijgt `noindex`, dus zoekmachines laten hem met rust, maar wie de
    link heeft, kan hem openen.
