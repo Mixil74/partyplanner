@@ -46,5 +46,26 @@ def main(urls, depth=0):
                 main(det, depth=1)
 
 
+def ra_probe():
+    """Which venue fields does RA's GraphQL expose? (website, links...)"""
+    http = Http(delay=1)
+    h = {"Content-Type": "application/json", "Referer": "https://ra.co/events/nl/amsterdam", "Origin": "https://ra.co"}
+    q = """query Q($f: FilterInputDtoInput){ eventListings(filters:$f, pageSize:3, page:1){ data { event { title venue { id name } } } } }"""
+    from datetime import datetime, timedelta
+    d = datetime.now()
+    data = http.post_json("https://ra.co/graphql", {"query": q, "variables": {"f": {"areas": {"eq": 29},
+        "listingDate": {"gte": d.strftime("%Y-%m-%dT00:00:00.000Z"), "lte": (d + timedelta(days=3)).strftime("%Y-%m-%dT23:59:59.999Z")}}}}, h)
+    vids = [r["event"]["venue"]["id"] for r in data["data"]["eventListings"]["data"] if r["event"].get("venue")]
+    print("venue ids:", vids)
+    for field in ["website", "url", "contentUrl", "blurb", "links { url }", "socialMediaLinks { link platform }", "address", "phone"]:
+        res = http.post_json("https://ra.co/graphql", {"query": f'query V($id: ID!){{ venue(id:$id){{ id name {field} }} }}', "variables": {"id": vids[0]}}, h)
+        print(f"  {field}: {str(res)[:300]}")
+    intro = http.post_json("https://ra.co/graphql", {"query": '{ __type(name: "Venue") { fields { name } } }'}, h)
+    print("introspectie:", str(intro)[:1500])
+
+
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    if sys.argv[1:] == ["ra-venue"]:
+        ra_probe()
+    else:
+        main(sys.argv[1:])
