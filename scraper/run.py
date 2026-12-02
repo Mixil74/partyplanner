@@ -1,0 +1,106 @@
+"""Run every source, geocode, merge duplicates, write site/events.json + site/status.json.
+
+    python -m scraper.run                 # everything
+    python -m scraper.run --only ra       # one source group (ra / jsonld)
+    python -m scraper.run --no-geocode    # skip Nominatim lookups (fast test)
+"""
+import argparse
+import json
+import os
+import sys
+import time
+from collections import Counter
+from datetime import datetime
+
+import yaml
+
+from .common import Http, event_id
+from .dedupe import merge
+from .geo import Geocoder
+from .sources import jsonld, ra
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SOURCES = {"ra": ra.scrape, "jsonld": jsonld.scrape}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default=os.path.join(ROOT, "config.yaml"))
+    ap.add_argument("--only", choices=list(SOURCES))
+    ap.add_argument("--no-geocode", action="store_true")
+    ap.add_argument("--out", default=os.path.join(ROOT, "site"))
+    args = ap.parse_args()
+
+    with open(args.config, encoding="utf-8") as f:
+        cfg = yaml.safe_load(f)
+
+    lines = []
+
+    def log(msg):
+        line = f"{datetime.now():%H:%M:%S} {msg}"[:320]
+        print(line, flush=True)
+        lines.append(line)
+
+    http = Http(delay=cfg.get("delay_seconds", 1.5))
+    t0 = time.time()
+    raw = []
+    for name, fn in SOURCES.items():
+        if args.only and name != args.only:
+            continue
+        try:
+            got = fn(http, cfg, log)
+            raw.extend(got)
+        except Exception as e:  # noqa: BLE001
+            log(f"{name}: bron crashte: {e}")
+
+    per_source = Counter(e["sources"][0]["name"] for e in raw)
+    log(f"Ruw: {len(raw)} events uit {dict(per_source)}")
+
+    geo = Geocoder(os.path.join(ROOT, "data", "venues.json"), http,
+                   cfg.get("nominatim_user_agent", "partymap-nl"),
+                   max_lookups=0 if args.no_geocode else cfg.get("max_geocode_lookups", 150), log=log)
+    manual_path = os.path.join(ROOT, "data", "venues_manual.json")
+    if os.path.exists(manual_path):
+        with open(manual_path, encoding="utf-8") as f:
+            geo.cache.update({k: v for k, v in json.load(f).items() if not k.startswith("_")})
+    for ev in raw:
+        geo.locate(ev)
+    geo.save()
+    log(f"Geocoder: {geo.used} nieuwe opzoekingen")
+
+    merged = merge(raw)
+    no_loc = [e for e in merged if e.get("lat") is None]
+    events = [e for e in merged if e.get("lat") is not None]
+    for e in events:
+        e["id"] = event_id(e)
+        e["lat"], e["lon"] = round(e["lat"], 5), round(e["lon"], 5)
+    events.sort(key=lambda e: (e["date"], e.get("start") or "", e["title"]))
+    log(f"Na ontdubbelen: {len(merged)}; zonder locatie weggelaten: {len(no_loc)}")
+
+    os.makedirs(args.out, exist_ok=True)
+    now = datetime.now().isoformat(timespec="minutes")
+    with open(os.path.join(args.out, "events.json"), "w", encoding="utf-8") as f:
+        json.dump({"generated": now, "events": events}, f, ensure_ascii=False, separators=(",", ":"))
+
+    merged_per_source = Counter(s["name"] for e in events for s in e["sources"])
+    status = {
+        "generated": now,
+        "seconds": round(time.time() - t0),
+        "raw_per_source": dict(per_source),
+        "listed_per_source": dict(merged_per_source),
+        "total": len(events),
+        "without_location": [{"title": e["title"], "venue": e.get("venue"), "city": e.get("city"),
+                              "url": e["sources"][0]["url"]} for e in no_loc[:100]],
+        "log": lines[-400:],
+    }
+    with open(os.path.join(args.out, "status.json"), "w", encoding="utf-8") as f:
+        json.dump(status, f, ensure_ascii=False, indent=1)
+
+    # Fail the workflow only when everything came back empty (then keep yesterday's site).
+    if not events:
+        log("Geen enkel event gevonden; stoppen met foutcode zodat de oude site blijft staan.")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

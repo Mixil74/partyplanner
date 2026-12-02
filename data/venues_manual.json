@@ -1,0 +1,4 @@
+{
+  "_uitleg": "Handmatige locaties. Sleutel = zaalnaam|plaats in kleine letters zonder leestekens. Deze gaan voor op de automatische geocoder.",
+  "shelter|amsterdam": {"lat": 52.3843, "lon": 4.9025, "city": "Amsterdam", "how": "manual"}
+}

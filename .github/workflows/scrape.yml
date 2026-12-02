@@ -1,0 +1,58 @@
+name: Agenda bijwerken
+
+on:
+  schedule:
+    - cron: "23 4 * * *"    # 05:23 / 06:23 Nederlandse tijd
+    - cron: "23 14 * * *"   # 15:23 / 16:23
+  workflow_dispatch: {}     # handmatig starten via het tabblad Actions
+  push:
+    paths: ["site/**", "scraper/**", "config.yaml"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Scrapen
+        run: python -m scraper.run
+
+      - name: Resultaat bewaren in de repo
+        run: |
+          git config user.name "partykaart-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/events.json site/status.json data/venues.json
+          git diff --cached --quiet || git commit -m "Agenda bijgewerkt $(date -u +%Y-%m-%dT%H:%M)"
+          git push || echo "push mislukt (waarschijnlijk tegelijk met een andere commit); volgende run probeert opnieuw"
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: scrape
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

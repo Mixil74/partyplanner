@@ -1,0 +1,97 @@
+"""Offline tests: parsers and merging on fake data. Run: python -m pytest tests -q"""
+import json
+from datetime import datetime, timedelta
+
+from scraper.common import make_event
+from scraper.dedupe import merge
+from scraper.sources import jsonld, ra
+
+D = (datetime.now() + timedelta(days=3)).replace(hour=23, minute=0, second=0, microsecond=0)
+DS = D.strftime("%Y-%m-%d")
+
+
+class FakeHttp:
+    def __init__(self, pages=None, gql=None):
+        self.pages = pages or {}
+        self.gql = gql
+        self.posts = []
+
+    def get(self, url, **kw):
+        class R:  # noqa: N801
+            text = self.pages.get(url, "<html></html>")
+        return R()
+
+    def post_json(self, url, payload, headers=None):
+        self.posts.append(payload)
+        return self.gql(payload)
+
+
+def test_jsonld_listing_and_detail():
+    listing = '<html><a href="/party/123:Foo">x</a><a href="/news/1">n</a></html>'
+    detail = f"""<script type="application/ld+json">{json.dumps({
+        "@context": "https://schema.org", "@type": "MusicEvent", "name": "Foo Night",
+        "startDate": f"{DS}T23:00:00+01:00", "endDate": (D + timedelta(hours=7)).strftime("%Y-%m-%dT%H:%M:%S+01:00"),
+        "location": {"@type": "Place", "name": "Shelter",
+                     "address": {"streetAddress": "Overhoeksplein 3", "addressLocality": "Amsterdam", "addressCountry": "NL"}},
+        "performer": [{"@type": "Person", "name": "DVS1"}, {"name": "Sandrien"}]})}</script>"""
+    http = FakeHttp({"https://partyflock.nl/agenda": listing, "https://partyflock.nl/party/123:Foo": detail})
+    src = {"name": "Partyflock", "listing_urls": ["https://partyflock.nl/agenda"], "follow": r"partyflock\.nl/party/\d+"}
+    evs = jsonld.scrape_source(http, src, {"days_ahead": 30}, print)
+    assert len(evs) == 1
+    e = evs[0]
+    assert e["title"] == "Foo Night" and e["venue"] == "Shelter" and e["city"] == "Amsterdam"
+    assert e["date"] == DS and e["end_date"] == DS  # night that ends next morning stays one date
+    assert e["artists"] == ["DVS1", "Sandrien"]
+    assert e["kind"] == "club"
+
+
+def test_jsonld_graph_and_foreign_country_skipped():
+    blob = {"@graph": [
+        {"@type": "Festival", "name": "Big Fest", "startDate": DS,
+         "endDate": (D + timedelta(days=2)).strftime("%Y-%m-%d"),
+         "location": {"name": "Terrein", "address": {"addressLocality": "Biddinghuizen", "addressCountry": "Nederland"}}},
+        {"@type": "Event", "name": "Berlin Thing", "startDate": DS,
+         "location": {"name": "Berghain", "address": {"addressLocality": "Berlin", "addressCountry": "DE"}}},
+    ]}
+    html = f'<script type="application/ld+json">{json.dumps(blob)}</script>'
+    http = FakeHttp({"https://x.nl/a": html})
+    evs = jsonld.scrape_source(http, {"name": "X", "listing_urls": ["https://x.nl/a"]}, {"days_ahead": 30}, print)
+    assert [e["title"] for e in evs] == ["Big Fest"]
+    assert evs[0]["kind"] == "festival" and evs[0]["end_date"] > evs[0]["date"]
+    assert evs[0]["start"] is None  # date-only input: no fake 00:00 time
+
+
+def test_ra_rich_then_fallback():
+    calls = {"n": 0}
+
+    def gql(p):
+        if p["operationName"] == "GET_AREA":
+            return {"data": {"area": {"id": "29", "name": "Amsterdam"}}}
+        calls["n"] += 1
+        if "location" in p["query"]:
+            return {"errors": [{"message": "Cannot query field location"}]}
+        return {"data": {"eventListings": {"totalResults": 1, "data": [{"id": "1", "listingDate": DS, "event": {
+            "id": "999", "date": f"{DS}T00:00:00.000", "startTime": f"{DS}T23:00:00.000",
+            "endTime": (D + timedelta(hours=6)).strftime("%Y-%m-%dT%H:%M:%S.000"),
+            "title": "Foo Night", "contentUrl": "/events/999", "attending": 50,
+            "artists": [{"name": "DVS1"}], "venue": {"name": "Shelter", "contentUrl": "/clubs/1"}}}]}}}
+
+    http = FakeHttp(gql=gql)
+    evs = ra.scrape(http, {"days_ahead": 30, "ra": {"areas": [{"slug": "nl/amsterdam", "city": "Amsterdam"}]}}, print)
+    assert len(evs) == 1 and evs[0]["sources"][0]["url"] == "https://ra.co/events/999" and evs[0]["city"] == "Amsterdam"
+    assert evs[0]["start"].endswith("23:00")
+
+
+def test_merge_same_party_from_two_sites():
+    a = make_event(title="Shelter: DVS1", start=D, venue="Shelter", city="Amsterdam", artists=["DVS1", "Sandrien"],
+                   source="Resident Advisor", url="https://ra.co/events/1", lat=52.3843, lon=4.9025)
+    b = make_event(title="Shelter", start=D, venue="Shelter Amsterdam", city="Amsterdam", artists=["Sandrien", "DVS1", "X"],
+                   source="Partyflock", url="https://partyflock.nl/party/1", lat=52.3842, lon=4.9026)
+    c = make_event(title="Other party", start=D, venue="Garage Noord", city="Amsterdam", source="Partyflock",
+                   url="https://partyflock.nl/party/2", lat=52.39, lon=4.92)
+    out = merge([b, a, c])
+    assert len(out) == 2
+    m = next(e for e in out if "Shelter" in e["title"])
+    assert m["title"] == "Shelter: DVS1"  # RA wins
+    assert {s["name"] for s in m["sources"]} == {"Resident Advisor", "Partyflock"}
+    assert "X" in m["artists"]

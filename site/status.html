@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Partykaart: status van het scrapen</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  body { overflow: auto; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 24px 20px 60px; }
+  h1 { font: 800 48px/1 var(--display); color: var(--stamp); margin: 0 0 8px; }
+  h2 { font: 600 24px/1.2 var(--display); margin: 32px 0 8px; }
+  table { border-collapse: collapse; width: 100%; max-width: 520px; }
+  td, th { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  td.zero { color: var(--stamp); }
+  pre { background: var(--panel); padding: 12px; overflow: auto; font-size: 12px; line-height: 1.5; max-height: 60vh; }
+  p { color: var(--mute); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Status</h1>
+  <p id="meta">Laden…</p>
+  <p><a href="./">Terug naar de kaart</a></p>
+  <h2>Per bron</h2>
+  <p>Ruw: wat de scraper vond. Op de kaart: na ontdubbelen, alleen met locatie. Een bron met 0 is kapot of geblokkeerd; zie de log.</p>
+  <table><thead><tr><th>Bron</th><th>Ruw</th><th>Op de kaart</th></tr></thead><tbody id="src"></tbody></table>
+  <h2>Zonder locatie</h2>
+  <p>Deze events konden niet geplaatst worden. Voeg de zaal toe aan <code>data/venues_manual.json</code>.</p>
+  <ul id="noloc"></ul>
+  <h2>Log van de laatste run</h2>
+  <pre id="log"></pre>
+</div>
+<script>
+fetch("status.json", { cache: "no-cache" }).then((r) => r.json()).then((s) => {
+  const esc = (x) => String(x ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  document.getElementById("meta").textContent = `Laatste run ${s.generated.replace("T", " ")}, duurde ${s.seconds} s, ${s.total} feesten op de kaart.`;
+  const names = new Set([...Object.keys(s.raw_per_source), ...Object.keys(s.listed_per_source)]);
+  document.getElementById("src").innerHTML = [...names].sort().map((n) => {
+    const a = s.raw_per_source[n] || 0, b = s.listed_per_source[n] || 0;
+    return `<tr><td>${esc(n)}</td><td class="n ${a ? "" : "zero"}">${a}</td><td class="n">${b}</td></tr>`;
+  }).join("");
+  document.getElementById("noloc").innerHTML = s.without_location.map((e) =>
+    `<li><a href="${esc(e.url)}">${esc(e.title)}</a>, ${esc(e.venue || "?")}, ${esc(e.city || "?")}</li>`).join("") || "<li>Geen</li>";
+  document.getElementById("log").textContent = s.log.join("\n");
+}).catch(() => { document.getElementById("meta").textContent = "Nog geen status.json: de scraper heeft nog niet gedraaid."; });
+</script>
+</body>
+</html>

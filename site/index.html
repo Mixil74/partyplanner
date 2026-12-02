@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Partykaart: wat is er te doen?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <aside class="panel">
+    <header class="search">
+      <h1 class="date-big" id="dateBig">vandaag</h1>
+      <div class="days" id="days" role="group" aria-label="Kies een dag"></div>
+      <label class="date-pick">Andere datum
+        <input type="date" id="dateInput">
+      </label>
+
+      <div class="where">
+        <label for="placeInput" class="sr">Plaats</label>
+        <input id="placeInput" list="cityList" placeholder="Waar ben je? Bijv. Utrecht" autocomplete="off">
+        <datalist id="cityList"></datalist>
+        <button id="locBtn" type="button" title="Gebruik mijn locatie">Mijn locatie</button>
+      </div>
+
+      <div class="radius">
+        <label for="radius">Binnen <output id="radiusOut">25</output> km</label>
+        <input type="range" id="radius" min="5" max="150" step="5" value="25">
+      </div>
+
+      <div class="kinds" role="group" aria-label="Soort">
+        <label><input type="checkbox" id="kClub" checked> Clubnachten</label>
+        <label><input type="checkbox" id="kFest" checked> Festivals</label>
+      </div>
+    </header>
+
+    <p class="summary" id="summary" aria-live="polite">Agenda laden…</p>
+    <ol class="results" id="results"></ol>
+
+    <footer class="foot">
+      <span id="updated"></span>
+      <a href="status.html">Hoe gaat het scrapen?</a>
+    </footer>
+  </aside>
+  <main id="map" aria-label="Kaart"></main>
+</div>
+<script src="vendor/leaflet.js"></script>
+<script src="cities.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

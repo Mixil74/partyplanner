@@ -1,0 +1,145 @@
+"""Approximate centre points of Dutch towns (and a few Belgian border cities).
+
+Used as fallback when a venue can't be geocoded, and in the website to turn
+a typed place name into coordinates without an external lookup.
+"""
+
+CITIES = {
+    "Amsterdam": (52.3730, 4.8924),
+    "Rotterdam": (51.9225, 4.4792),
+    "Den Haag": (52.0786, 4.2887),
+    "Utrecht": (52.0907, 5.1214),
+    "Eindhoven": (51.4416, 5.4697),
+    "Groningen": (53.2194, 6.5665),
+    "Tilburg": (51.5555, 5.0913),
+    "Almere": (52.3508, 5.2647),
+    "Breda": (51.5719, 4.7683),
+    "Nijmegen": (51.8126, 5.8372),
+    "Apeldoorn": (52.2112, 5.9699),
+    "Haarlem": (52.3874, 4.6462),
+    "Arnhem": (51.9851, 5.8987),
+    "Enschede": (52.2215, 6.8937),
+    "Amersfoort": (52.1561, 5.3878),
+    "Zaandam": (52.4420, 4.8292),
+    "Den Bosch": (51.6978, 5.3037),
+    "'s-Hertogenbosch": (51.6978, 5.3037),
+    "Haarlemmermeer": (52.3030, 4.6890),
+    "Hoofddorp": (52.3030, 4.6890),
+    "Zwolle": (52.5168, 6.0830),
+    "Leiden": (52.1601, 4.4970),
+    "Maastricht": (50.8514, 5.6910),
+    "Dordrecht": (51.8133, 4.6901),
+    "Zoetermeer": (52.0575, 4.4931),
+    "Leeuwarden": (53.2012, 5.7999),
+    "Alkmaar": (52.6324, 4.7534),
+    "Delft": (52.0116, 4.3571),
+    "Deventer": (52.2550, 6.1639),
+    "Venlo": (51.3704, 6.1724),
+    "Helmond": (51.4793, 5.6570),
+    "Hilversum": (52.2292, 5.1669),
+    "Heerlen": (50.8882, 5.9795),
+    "Oss": (51.7650, 5.5180),
+    "Roosendaal": (51.5308, 4.4653),
+    "Purmerend": (52.5050, 4.9597),
+    "Schiedam": (51.9192, 4.3988),
+    "Lelystad": (52.5185, 5.4714),
+    "Gouda": (52.0115, 4.7104),
+    "Emmen": (52.7792, 6.9064),
+    "Assen": (52.9925, 6.5649),
+    "Hoorn": (52.6424, 5.0597),
+    "Vlaardingen": (51.9125, 4.3419),
+    "Bergen op Zoom": (51.4949, 4.2911),
+    "Capelle aan den IJssel": (51.9292, 4.5778),
+    "Veenendaal": (52.0286, 5.5587),
+    "Katwijk": (52.2000, 4.4170),
+    "Zeist": (52.0907, 5.2333),
+    "Nieuwegein": (52.0291, 5.0811),
+    "Roermond": (51.1942, 5.9870),
+    "Sittard": (50.9983, 5.8687),
+    "Den Helder": (52.9563, 4.7601),
+    "Doetinchem": (51.9653, 6.2886),
+    "Hengelo": (52.2658, 6.7931),
+    "Harderwijk": (52.3502, 5.6206),
+    "Hardenberg": (52.5758, 6.6194),
+    "Middelburg": (51.4988, 3.6136),
+    "Vlissingen": (51.4425, 3.5736),
+    "Goes": (51.5040, 3.8889),
+    "Terneuzen": (51.3358, 3.8278),
+    "Wageningen": (51.9692, 5.6654),
+    "Ede": (52.0402, 5.6649),
+    "Kampen": (52.5550, 5.9114),
+    "Weert": (51.2517, 5.7069),
+    "Beverwijk": (52.4833, 4.6566),
+    "Velsen-Zuid": (52.4618, 4.6457),
+    "IJmuiden": (52.4580, 4.6190),
+    "Zandvoort": (52.3713, 4.5331),
+    "Bloemendaal": (52.4060, 4.6240),
+    "Noordwijk": (52.2400, 4.4400),
+    "Scheveningen": (52.1080, 4.2730),
+    "Hoek van Holland": (51.9775, 4.1333),
+    "Biddinghuizen": (52.4558, 5.6936),
+    "Spaarnwoude": (52.4250, 4.6860),
+    "Hilvarenbeek": (51.4859, 5.1375),
+    "Schijndel": (51.6225, 5.4322),
+    "Landgraaf": (50.9075, 6.0300),
+    "Lichtenvoorde": (51.9866, 6.5664),
+    "Dronten": (52.5250, 5.7181),
+    "Drachten": (53.1071, 6.0989),
+    "Sneek": (53.0326, 5.6589),
+    "Heerenveen": (52.9597, 5.9244),
+    "Meppel": (52.6956, 6.1944),
+    "Almelo": (52.3567, 6.6625),
+    "Oosterhout": (51.6450, 4.8597),
+    "Waalwijk": (51.6825, 5.0700),
+    "Uden": (51.6608, 5.6194),
+    "Veghel": (51.6167, 5.5486),
+    "Culemborg": (51.9550, 5.2275),
+    "Tiel": (51.8867, 5.4292),
+    "Woerden": (52.0858, 4.8833),
+    "Alphen aan den Rijn": (52.1292, 4.6556),
+    "Spijkenisse": (51.8450, 4.3292),
+    "Texel": (53.0547, 4.7977),
+    "Terschelling": (53.3967, 5.3467),
+    "Antwerpen": (51.2194, 4.4025),
+    "Gent": (51.0543, 3.7174),
+    "Brussel": (50.8503, 4.3517),
+    "Hasselt": (50.9307, 5.3325),
+    "Boom": (51.0880, 4.3660),
+}
+
+# Alternative spellings that should map onto the keys above.
+ALIASES = {
+    "the hague": "Den Haag",
+    "'s-gravenhage": "Den Haag",
+    "s-gravenhage": "Den Haag",
+    "hertogenbosch": "Den Bosch",
+    "s-hertogenbosch": "Den Bosch",
+    "'s hertogenbosch": "Den Bosch",
+    "antwerp": "Antwerpen",
+    "ghent": "Gent",
+    "brussels": "Brussel",
+    "bruxelles": "Brussel",
+    "amsterdam-noord": "Amsterdam",
+    "amsterdam noord": "Amsterdam",
+    "amsterdam zuidoost": "Amsterdam",
+    "rotterdam-zuid": "Rotterdam",
+}
+
+
+def lookup_city(name):
+    """Return (canonical_name, lat, lon) or None."""
+    if not name:
+        return None
+    key = name.strip().lower()
+    if key in ALIASES:
+        canon = ALIASES[key]
+        lat, lon = CITIES[canon]
+        return canon, lat, lon
+    for canon, (lat, lon) in CITIES.items():
+        if canon.lower() == key:
+            return canon, lat, lon
+    # "Amsterdam, Nederland" / "Amsterdam (NH)"
+    head = key.split(",")[0].split("(")[0].strip()
+    if head != key:
+        return lookup_city(head)
+    return None

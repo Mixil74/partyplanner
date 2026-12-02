@@ -1,0 +1,85 @@
+# Partykaart NL: scraperinstellingen.
+# Na de eerste run staat in site/status.json per bron hoeveel er binnenkwam
+# en wat er misging. Bronnen die 0 opleveren: url/regex aanpassen of enabled: false.
+
+days_ahead: 60          # hoe ver vooruit we kijken
+delay_seconds: 1.5      # pauze tussen verzoeken naar dezelfde site
+max_geocode_lookups: 150
+# Nominatim (OpenStreetMap) wil een herkenbare User-Agent met contactmogelijkheid.
+nominatim_user_agent: "partykaart-nl/0.1 (persoonlijk project; github.com/Mixil74/partyplanner)"
+
+ra:
+  # Gebied-slugs zoals in ra.co/events/<slug>. Het numerieke id wordt
+  # automatisch opgezocht; lukt dat niet, vul dan zelf `id:` in.
+  # Slugs die niet bestaan, worden in de log gemeld en overgeslagen.
+  areas:
+    - slug: nl/amsterdam
+      city: Amsterdam
+    - slug: nl/rotterdam
+      city: Rotterdam
+    - slug: nl/utrecht
+      city: Utrecht
+    - slug: nl/eindhoven
+      city: Eindhoven
+    - slug: nl/thehague
+      city: Den Haag
+    - slug: nl/groningen
+      city: Groningen
+    - slug: nl/nijmegen
+      city: Nijmegen
+    - slug: nl/all
+
+# Sites met schema.org-Event-data (JSON-LD). Per bron:
+#   listing_urls  pagina's met overzichten
+#   follow        regex voor links naar detailpagina's (alleen gevolgd als de
+#                 overzichtspagina zelf te weinig JSON-LD heeft, of always_follow: true)
+#   max_details   maximum aantal detailpagina's per run
+#   kind          club of festival (standaard voor deze bron)
+#   venue/city/lat/lon  standaardlocatie, handig voor clubsites
+jsonld_sources:
+  - name: Partyflock
+    kind: club
+    listing_urls:
+      - https://partyflock.nl/agenda
+    follow: 'partyflock\.nl/party/\d+'
+    max_details: 200
+
+  - name: Follow the Beat
+    kind: festival
+    listing_urls:
+      - https://followthebeat.nl/agenda/festivals/edm
+      - https://followthebeat.nl/agenda/genre/techno/
+      - https://followthebeat.nl/agenda/genre/house/
+      - https://followthebeat.nl/agenda/genre/hardstyle/
+    follow: 'followthebeat\.nl/events/[^/]+/?$'
+    max_details: 150
+
+  - name: Techno Airlines
+    kind: club
+    # Maandoverzichten per stad; {ym} wordt vervangen door deze en volgende maand.
+    listing_urls:
+      - https://www.technoairlines.com/events/amsterdam/{ym}
+      - https://www.technoairlines.com/events/rotterdam/{ym}
+      - https://www.technoairlines.com/events/utrecht/{ym}
+      - https://www.technoairlines.com/events/eindhoven/{ym}
+    follow: 'technoairlines\.com/event/[^/]+$'
+    max_details: 150
+
+  - name: DJGuide
+    kind: club
+    enabled: true
+    listing_urls:
+      - https://www.djguide.nl/agenda
+    follow: 'djguide\.nl/(event|party|feest)[^?#]*\d'
+    max_details: 100
+
+  # Voorbeeld clubsite. Veel clubs zetten hun agenda als JSON-LD op de site;
+  # voeg ze zo toe. venue/city vullen gaten als de site die niet meegeeft.
+  - name: Shelter
+    kind: club
+    venue: Shelter
+    city: Amsterdam
+    lat: 52.3843
+    lon: 4.9025
+    listing_urls:
+      - https://shelteramsterdam.nl/
