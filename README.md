@@ -52,6 +52,11 @@ cd site && python -m http.server   # site bekijken op localhost:8000
 
 ## Bron toevoegen
 
+Makkelijkst: op de site via **Bronnen → Site toevoegen**. Dat maakt een issue
+aan; een workflow test de site en zet hem in `config.yaml` als er bruikbare
+eventgegevens op staan. Alleen issues van de eigenaar van de repo worden
+verwerkt. Met de hand kan ook:
+
 Heeft een club een agendapagina met JSON-LD (bekijk de paginabron en zoek op
 `application/ld+json`), dan is het een paar regels in `config.yaml`:
 

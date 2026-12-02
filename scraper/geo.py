@@ -13,6 +13,16 @@ MISS = {"miss": True}
 BBOX = (50.65, 3.2, 53.7, 7.3)
 
 
+def km(a_lat, a_lon, b_lat, b_lon):
+    import math
+    p1, p2 = math.radians(a_lat), math.radians(b_lat)
+    h = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(b_lon - a_lon) / 2) ** 2
+    return 12742 * math.asin(math.sqrt(h))
+
+
+MAX_KM_FROM_TOWN = 25
+
+
 def in_bbox(lat, lon):
     return lat is not None and lon is not None and BBOX[0] <= lat <= BBOX[2] and BBOX[1] <= lon <= BBOX[3]
 
@@ -82,8 +92,13 @@ class Geocoder:
         if city_hit:
             ev["city"] = city_hit[0]
         if in_bbox(ev.get("lat"), ev.get("lon")):
-            self._remember(ev, "source")
-            return
+            placeholder = float(ev["lat"]).is_integer() and float(ev["lon"]).is_integer()
+            town = None if placeholder else self._town(ev.get("city"))
+            far = town and km(ev["lat"], ev["lon"], town["lat"], town["lon"]) > MAX_KM_FROM_TOWN
+            if not placeholder and not far:
+                self._remember(ev, "source")
+                return
+            ev["lat"] = ev["lon"] = None  # bogus source coordinates: look it up ourselves
         key = f"{norm(ev.get('venue'))}|{norm(ev.get('city'))}"
         hit = self.cache.get(key)
         stale_miss = hit and hit.get("miss") and time.time() - hit.get("t", 0) > 14 * 86400
@@ -108,12 +123,17 @@ class Geocoder:
             elif not errored:
                 # A real miss: remember it for two weeks; errors are retried next run.
                 self.cache[key] = {"miss": True, "t": time.time()}
+        town = self._town(ev.get("city"))
+        if hit and not hit.get("miss"):
+            # Sanity check: "Ruis, Alkmaar" must not land in the Wadden Sea.
+            if town and km(hit["lat"], hit["lon"], town["lat"], town["lon"]) > MAX_KM_FROM_TOWN:
+                self.log(f"geocoder: {ev.get('venue')} ({ev.get('city')}) lag te ver van de plaats; plaatsnaam gebruikt")
+                hit = None
         if hit and not hit.get("miss"):
             ev["lat"], ev["lon"] = hit["lat"], hit["lon"]
             if not ev.get("city") and hit.get("city"):
                 ev["city"] = hit["city"]
             return
-        town = self._town(ev.get("city"))
         if town:
             ev["lat"], ev["lon"] = town["lat"], town["lon"]
             ev["approx"] = True

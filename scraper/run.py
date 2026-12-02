@@ -23,6 +23,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCES = {"ra": ra.scrape, "jsonld": jsonld.scrape}
 
 
+def sources_overview(cfg, raw, listed):
+    """All configured sources, alphabetical, with today's counts (for site/bronnen.html)."""
+    out = [{"name": "Resident Advisor", "site": cfg["ra"].get("site", "https://ra.co"), "enabled": True,
+            "note": f"{len(cfg['ra']['areas'])} gebieden"}]
+    for s in cfg.get("jsonld_sources", []):
+        out.append({"name": s["name"], "site": s.get("site") or s["listing_urls"][0],
+                    "enabled": s.get("enabled", True) is not False, "note": s.get("note", "")})
+    for o in out:
+        o["raw"] = raw.get(o["name"], 0)
+        o["listed"] = listed.get(o["name"], 0)
+    return sorted(out, key=lambda o: o["name"].lower())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=os.path.join(ROOT, "config.yaml"))
@@ -89,6 +102,7 @@ def main():
         "raw_per_source": dict(per_source),
         "listed_per_source": dict(merged_per_source),
         "total": len(events),
+        "sources": sources_overview(cfg, per_source, merged_per_source),
         "without_location": [{"title": e["title"], "venue": e.get("venue"), "city": e.get("city"),
                               "url": e["sources"][0]["url"]} for e in no_loc[:100]],
         "log": lines[-400:],

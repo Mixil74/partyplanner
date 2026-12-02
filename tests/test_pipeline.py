@@ -151,3 +151,37 @@ def test_geocoder_falls_back_to_town_and_retries_errors(tmp_path, monkeypatch):
     ev2 = {"venue": "De Roost", "city": "Erp", "lat": None, "lon": None}
     g.locate(ev2)
     assert "de roost|erp" not in g.cache
+
+
+def test_add_source_finds_detail_pattern(tmp_path, monkeypatch):
+    import shutil
+    import scraper.add_source as add
+    cfg = tmp_path / "config.yaml"
+    shutil.copy(add.CONFIG, cfg)
+    monkeypatch.setattr(add, "CONFIG", str(cfg))
+    ev = {"@type": "Event", "name": "Clubnacht", "startDate": f"{DS}T23:00:00+01:00",
+          "location": {"name": "Club X", "address": {"addressLocality": "Utrecht"}}}
+    detail = f'<script type="application/ld+json">{json.dumps(ev)}</script>'
+    pages = {f"https://clubx.nl/events/n{i}/": detail for i in range(4)}
+    listing = "".join(f'<a href="/events/n{i}/">e</a>' for i in range(4)) + '<a href="/over/team/">x</a>'
+
+    class R:
+        def __init__(self, t): self.text, self.status_code = t, 200
+
+    class FH:
+        def __init__(self, *a, **k):
+            self.s = self
+        def get(self, url, **kw):
+            return R(listing if url == "https://clubx.nl/agenda" else pages.get(url, ""))
+
+    monkeypatch.setattr(add, "Http", FH)
+    monkeypatch.setattr("sys.argv", ["x", "--url", "https://clubx.nl/agenda", "--name", "Club X",
+                                     "--city", "Utrecht", "--report", str(tmp_path / "r.md")])
+    import pytest
+    with pytest.raises(SystemExit) as e:
+        add.main()
+    assert e.value.code == 0
+    import yaml
+    srcs = yaml.safe_load(cfg.read_text())["jsonld_sources"]
+    new = srcs[-1]
+    assert new["name"] == "Club X" and "events" in new["follow"] and new["city"] == "Utrecht"

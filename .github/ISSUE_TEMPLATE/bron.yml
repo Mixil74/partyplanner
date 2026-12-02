@@ -1,0 +1,30 @@
+name: Bron toevoegen
+description: Een website toevoegen aan de agenda. Wordt automatisch getest.
+title: "Bron: "
+body:
+  - type: input
+    id: website
+    attributes:
+      label: Website
+      description: Agendapagina, bijvoorbeeld https://club.nl/agenda
+    validations:
+      required: true
+  - type: input
+    id: naam
+    attributes:
+      label: Naam
+    validations:
+      required: true
+  - type: input
+    id: plaats
+    attributes:
+      label: Plaats
+      description: Optioneel. Handig voor een clubsite die zijn plaats niet vermeldt.
+  - type: dropdown
+    id: soort
+    attributes:
+      label: Soort
+      options:
+        - club
+        - festival
+      default: 0

@@ -9,6 +9,7 @@ max_geocode_lookups: 400
 nominatim_user_agent: "partyplanner-nl/0.1 (persoonlijk project; github.com/Mixil74/partyplanner)"
 
 ra:
+  site: https://ra.co/events/nl/amsterdam
   # Gebied-slugs zoals in ra.co/events/<slug>. Het numerieke id wordt
   # automatisch opgezocht; lukt dat niet, vul dan zelf `id:` in.
   # Slugs die niet bestaan, worden in de log gemeld en overgeslagen.
@@ -35,9 +36,10 @@ ra:
 #   kind          club of festival (standaard voor deze bron)
 #   venue/city/lat/lon  standaardlocatie, handig voor clubsites
 jsonld_sources:
-  # Uit: Partyflock weigert verzoeken van GitHub (403, run 2 dec 2026).
   - name: Partyflock
+    site: https://partyflock.nl
     enabled: false
+    note: Weigert verzoeken van GitHub (403)
     kind: club
     listing_urls:
       - https://partyflock.nl/agenda
@@ -47,6 +49,7 @@ jsonld_sources:
   # Provinciepagina's (alleen NL) -> festivalpagina's met JSON-LD.
   # Detailpagina's worden 3 dagen gecachet in data/detail_cache.json.
   - name: Follow the Beat
+    site: https://followthebeat.nl
     kind: festival
     days_ahead: 365          # festivals plan je verder vooruit
     listing_urls:
@@ -58,6 +61,7 @@ jsonld_sources:
     detail_ttl_days: 3
 
   - name: Techno Airlines
+    site: https://www.technoairlines.com
     kind: club
     # Maandoverzichten per stad; {ym} wordt vervangen door deze en volgende maand.
     listing_urls:
@@ -68,10 +72,11 @@ jsonld_sources:
     follow: 'technoairlines\.com/event/[^/]+$'
     max_details: 150
 
-  # Uit: agenda staat op /events.p, maar weigert verzoeken van GitHub (403).
   - name: DJGuide
+    site: https://www.djguide.nl
     kind: club
     enabled: false
+    note: Weigert verzoeken van GitHub (403)
     listing_urls:
       - https://www.djguide.nl/events.p
     follow: 'djguide\.nl/(event|party|feest)[^?#]*\d'
@@ -79,9 +84,10 @@ jsonld_sources:
 
   # Voorbeeld clubsite. Veel clubs zetten hun agenda als JSON-LD op de site;
   # voeg ze zo toe. venue/city vullen gaten als de site die niet meegeeft.
-  # Uit: geen JSON-LD op de homepage. Shelter staat al op RA.
   - name: Shelter
+    site: https://shelteramsterdam.nl
     enabled: false
+    note: Geen eventgegevens op de site; staat al op Resident Advisor
     kind: club
     venue: Shelter
     city: Amsterdam

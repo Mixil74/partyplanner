@@ -156,9 +156,12 @@ def scrape(http, cfg, log):
             if not st:
                 continue
             venue = ev.get("venue") or {}
-            city = (venue.get("area") or {}).get("name") or area.get("city")
-            if not city or city.lower() in VAGUE_AREAS:
-                city = city_from_address(venue.get("address"))
+            # The address is more precise than RA's area (Alkmaar falls under "Amsterdam").
+            city = city_from_address(venue.get("address"))
+            if not city:
+                city = (venue.get("area") or {}).get("name") or area.get("city")
+                if city and city.lower() in VAGUE_AREAS:
+                    city = None
             loc = venue.get("location") or {}
             events.append(make_event(
                 title=ev.get("title"),

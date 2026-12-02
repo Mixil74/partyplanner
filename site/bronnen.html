@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Partyplanner: bronnen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+  body { overflow: auto; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 20px 60px; }
+  h1 { font: 800 56px/1 var(--display); color: var(--stamp); margin: 0 0 8px; transform: rotate(-2deg); transform-origin: left bottom; }
+  h2 { font: 600 26px/1.2 var(--display); margin: 40px 0 8px; }
+  p { color: var(--mute); max-width: 64ch; }
+  table { border-collapse: collapse; width: 100%; }
+  th { text-align: left; font-weight: 400; color: var(--mute); font-size: 14px; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line); }
+  td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .off { color: var(--mute); }
+  .off a { color: var(--mute); }
+  .state { font-size: 14px; }
+  .state small { display: block; color: var(--mute); }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--line); }
+  .dot.ok { background: var(--stamp); }
+  .dot.zero { background: var(--sun); }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; max-width: 640px; }
+  form label { display: grid; gap: 4px; font-size: 14px; color: var(--mute); }
+  form .wide { grid-column: 1 / -1; }
+  form input, form select {
+    background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
+    padding: 10px 12px; font: 16px var(--body);
+  }
+  form button {
+    grid-column: 1 / -1; justify-self: start; background: var(--stamp); color: var(--night); border: 0;
+    border-radius: 999px; padding: 10px 20px; font: 700 16px var(--body); cursor: pointer;
+  }
+  .nav { display: flex; gap: 20px; font-size: 14px; }
+  @media (max-width: 600px) { form { grid-template-columns: 1fr; } td.hide, th.hide { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Bronnen</h1>
+  <p class="nav"><a href="./">Terug naar de kaart</a> <a href="status.html">Log van de laatste run</a></p>
+  <p id="meta">Laden…</p>
+
+  <table>
+    <thead><tr><th>Bron</th><th>Status</th><th class="n">Op de kaart</th><th class="n hide">Gevonden</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p>Gevonden telt alles wat de scraper binnenhaalde; op de kaart is wat overblijft na het samenvoegen van dubbele feesten.</p>
+
+  <h2>Site toevoegen</h2>
+  <p>Vul de agendapagina in. Je komt dan op GitHub uit met een ingevuld formulier: klik daar op <em>Create</em>.
+    Een paar minuten later staat er een antwoord bij: toegevoegd, of waarom het niet lukte. Dit werkt alleen met het GitHub-account van de eigenaar.</p>
+  <form id="add">
+    <label class="wide">Agendapagina <input name="website" type="url" required placeholder="https://club.nl/agenda"></label>
+    <label>Naam <input name="naam" required placeholder="Club X"></label>
+    <label>Plaats (optioneel) <input name="plaats" placeholder="Utrecht"></label>
+    <label>Soort
+      <select name="soort"><option>club</option><option>festival</option></select>
+    </label>
+    <button type="submit">Naar GitHub</button>
+  </form>
+</div>
+<script>
+const REPO = "https://github.com/Mixil74/partyplanner";
+const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+fetch("status.json", { cache: "no-cache" }).then((r) => r.json()).then((s) => {
+  const list = (s.sources || []).slice().sort((a, b) => a.name.localeCompare(b.name, "nl"));
+  const on = list.filter((x) => x.enabled).length;
+  const g = s.generated.replace("T", " om ");
+  document.getElementById("meta").textContent = `${list.length} bronnen, ${on} actief. Laatste run ${g}, ${s.total} feesten op de kaart.`;
+  document.getElementById("rows").innerHTML = list.map((x) => {
+    const cls = !x.enabled ? "off" : "";
+    const dot = !x.enabled ? "" : x.raw > 0 ? "ok" : "zero";
+    const state = !x.enabled ? "Uit" : x.raw > 0 ? "Werkt" : "Niets gevonden bij de laatste run";
+    return `<tr class="${cls}">
+      <td><a href="${esc(x.site)}" target="_blank" rel="noopener">${esc(x.name)}</a></td>
+      <td class="state"><span class="dot ${dot}"></span>${state}${x.note ? `<small>${esc(x.note)}</small>` : ""}</td>
+      <td class="n">${x.enabled ? x.listed : ""}</td>
+      <td class="n hide">${x.enabled ? x.raw : ""}</td></tr>`;
+  }).join("");
+}).catch(() => { document.getElementById("meta").textContent = "Nog geen gegevens: de scraper heeft nog niet gedraaid."; });
+
+document.getElementById("add").addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  const f = new FormData(ev.target);
+  const q = new URLSearchParams({
+    template: "bron.yml",
+    title: `Bron: ${f.get("naam")}`,
+    website: f.get("website"), naam: f.get("naam"), plaats: f.get("plaats") || "", soort: f.get("soort"),
+  });
+  window.open(`${REPO}/issues/new?${q}`, "_blank", "noopener");
+});
+</script>
+</body>
+</html>

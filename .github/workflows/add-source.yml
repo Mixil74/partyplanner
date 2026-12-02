@@ -1,0 +1,72 @@
+name: Bron toevoegen
+
+# Een issue "Bron: ..." van de eigenaar van de repo test de site en voegt hem toe.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+jobs:
+  add:
+    if: startsWith(github.event.issue.title, 'Bron:') && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+
+      - name: Formulier uitlezen
+        id: form
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          python - <<'PY'
+          import os, re
+          body = os.environ["BODY"]
+          def field(label):
+              m = re.search(r"###\s*" + label + r"\s*\n+(.*?)(?:\n###|\Z)", body, re.S)
+              v = (m.group(1).strip() if m else "")
+              return "" if v == "_No response_" else v.splitlines()[0].strip() if v else ""
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              for k in ("Website", "Naam", "Plaats", "Soort"):
+                  f.write(f"{k.lower()}={field(k)}\n")
+          PY
+
+      - name: Site testen en toevoegen
+        id: add
+        env:
+          URL: ${{ steps.form.outputs.website }}
+          NAME: ${{ steps.form.outputs.naam }}
+          CITY: ${{ steps.form.outputs.plaats }}
+          KIND: ${{ steps.form.outputs.soort }}
+        run: |
+          set +e
+          python -m scraper.add_source --url "$URL" --name "$NAME" --city "$CITY" --kind "${KIND:-club}" --report report.md
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Opslaan en agenda verversen
+        if: steps.add.outputs.code == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ steps.form.outputs.naam }}
+        run: |
+          git config user.name "partyplanner-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add config.yaml
+          git commit -m "Bron toegevoegd: $NAME"
+          git pull --rebase && git push
+          gh workflow run scrape.yml
+
+      - name: Antwoorden op het issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f report.md ] || echo "Er ging iets mis bij het testen; zie de log van deze workflow." > report.md
+          gh issue comment ${{ github.event.issue.number }} --body-file report.md
+          gh issue close ${{ github.event.issue.number }}

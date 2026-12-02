@@ -165,12 +165,6 @@
   "lat": 51.595021,
   "lon": 4.757285
  },
- "benelux bar|amsterdam": {
-  "city": "Amsterdam",
-  "how": "source",
-  "lat": 52,
-  "lon": 5
- },
  "bernie s beach club|zandvoort": {
   "city": null,
   "how": "nominatim",
@@ -299,18 +293,6 @@
   "lon": 5.5296712,
   "q": "Verlengde Noordkade 10-12, Veghel"
  },
- "club holy moly|all": {
-  "city": "All",
-  "how": "source",
-  "lat": 52,
-  "lon": 5
- },
- "club holy moly|breda": {
-  "city": "Breda",
-  "how": "source",
-  "lat": 52,
-  "lon": 5
- },
  "club john doe|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
@@ -335,12 +317,6 @@
   "how": "source",
   "lat": 52.09,
   "lon": 5.12
- },
- "club raum|amsterdam": {
-  "city": "Amsterdam",
-  "how": "source",
-  "lat": 52,
-  "lon": 5
  },
  "club royal|amsterdam": {
   "city": null,
@@ -436,12 +412,6 @@
   "lat": 52.38111,
   "lon": 4.898903
  },
- "de sering|amsterdam": {
-  "city": "Amsterdam",
-  "how": "source",
-  "lat": 52,
-  "lon": 5
- },
  "de spot|all": {
   "city": "All",
   "how": "source",
@@ -453,12 +423,6 @@
   "how": "source",
   "lat": 51.498279,
   "lon": 3.60856
- },
- "de thomaskerk|amsterdam": {
-  "city": "Amsterdam",
-  "how": "source",
-  "lat": 52,
-  "lon": 5
  },
  "de vasim|nijmegen": {
   "city": "Nijmegen",
@@ -677,12 +641,6 @@
   "lon": 4.7786763,
   "q": "Scharenburg, Amsterdam"
  },
- "hemkade 48|amsterdam": {
-  "city": "Amsterdam",
-  "how": "source",
-  "lat": 52,
-  "lon": 5
- },
  "hemkade 48|zaandam": {
   "city": null,
   "how": "nominatim",
@@ -749,18 +707,6 @@
   "how": "source",
   "lat": 52.357454,
   "lon": 4.899154
- },
- "huiskantine|rotterdam": {
-  "city": "Rotterdam",
-  "how": "source",
-  "lat": 52,
-  "lon": 4
- },
- "ijcatcher|amsterdam": {
-  "city": "Amsterdam",
-  "how": "source",
-  "lat": 52,
-  "lon": 5
  },
  "ijland|amsterdam": {
   "city": "Amsterdam",
@@ -836,12 +782,6 @@
   "how": "source",
   "lat": 52.364103,
   "lon": 4.863473
- },
- "ketelhuis|eindhoven": {
-  "city": "Eindhoven",
-  "how": "source",
-  "lat": 51,
-  "lon": 5
  },
  "klokgebouw|eindhoven": {
   "city": "Eindhoven",
@@ -979,12 +919,6 @@
   "lat": 52.37,
   "lon": 4.89
  },
- "nar|utrecht": {
-  "city": "Utrecht",
-  "how": "source",
-  "lat": 52,
-  "lon": 5
- },
  "ndsm werf|amsterdam": {
   "city": null,
   "how": "nominatim",
@@ -1114,18 +1048,6 @@
   "lat": 52.374931,
   "lon": 4.930309
  },
- "paradigm|all": {
-  "city": "All",
-  "how": "source",
-  "lat": 53,
-  "lon": 7
- },
- "paradigm|groningen": {
-  "city": "Groningen",
-  "how": "source",
-  "lat": 53,
-  "lon": 7
- },
  "paradiso|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
@@ -1190,12 +1112,6 @@
   "how": "source",
   "lat": 52.07348,
   "lon": 4.332589
- },
- "pixl club|eindhoven": {
-  "city": "Eindhoven",
-  "how": "source",
-  "lat": 51,
-  "lon": 5
  },
  "popei|all": {
   "city": "All",
@@ -1320,12 +1236,6 @@
   "lon": 4.7457459,
   "q": "Ruigoord, Ruigoord 76, Amsterdam"
  },
- "ruis alkmaar|amsterdam": {
-  "city": "Amsterdam",
-  "how": "source",
-  "lat": 53,
-  "lon": 5
- },
  "shelter amsterdam|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
@@ -1337,12 +1247,6 @@
   "how": "manual",
   "lat": 52.3843,
   "lon": 4.9025
- },
- "sissi s amsterdam|amsterdam": {
-  "city": "Amsterdam",
-  "how": "source",
-  "lat": 52,
-  "lon": 5
  },
  "skatecafe|amsterdam": {
   "city": "Amsterdam",
@@ -1432,12 +1336,6 @@
   "lat": 52.38378,
   "lon": 4.902237
  },
- "the other side|amsterdam": {
-  "city": "Amsterdam",
-  "how": "source",
-  "lat": 52,
-  "lon": 5
- },
  "thuishaven|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
@@ -1450,12 +1348,6 @@
   "lat": 51.5618606,
   "lon": 5.0871907,
   "q": "Burgemeester Brokxlaan, Tilburg"
- },
- "time is the new space|rotterdam": {
-  "city": "Rotterdam",
-  "how": "source",
-  "lat": 52,
-  "lon": 4
  },
  "tivolivredenburg|utrecht": {
   "city": "Utrecht",
@@ -1601,12 +1493,6 @@
   "how": "source",
   "lat": 51.915786,
   "lon": 4.476446
- },
- "yellow house|amsterdam": {
-  "city": "Amsterdam",
-  "how": "source",
-  "lat": 52,
-  "lon": 5
  },
  "zeefgebouw|all": {
   "city": "All",
