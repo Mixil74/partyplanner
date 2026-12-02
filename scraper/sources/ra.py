@@ -38,7 +38,7 @@ AREA_QUERIES = [
 ]
 
 
-VAGUE_AREAS = {"all", "netherlands", "nederland", "other", "elsewhere"}
+VAGUE_AREAS = {"all", "netherlands", "the netherlands", "nederland", "other", "elsewhere"}
 
 
 def city_from_address(addr):
