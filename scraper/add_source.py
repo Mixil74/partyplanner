@@ -94,6 +94,8 @@ def main():
             if usable:
                 block = ["", f"  - name: {json.dumps(name, ensure_ascii=False)}",
                          f"    site: {url}", f"    kind: {a.kind}"]
+                if not follow and a.kind == "club":
+                    block.append(f"    venue_url: {url}")  # a club's own agenda page
                 if a.city:
                     block.append(f"    city: {json.dumps(a.city, ensure_ascii=False)}")
                 block += ["    listing_urls:", f"      - {url}"]

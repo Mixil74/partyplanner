@@ -77,7 +77,7 @@ def merge(events):
         target["sources"] += [s for s in ev["sources"] if s["url"] not in have]
         known = {norm(a) for a in target["artists"]}
         target["artists"] += [a for a in ev["artists"] if norm(a) not in known]
-        for k in ("venue", "address", "city", "image", "start", "end", "attending"):
+        for k in ("venue", "address", "city", "image", "start", "end", "attending", "venue_url"):
             if not target.get(k) and ev.get(k):
                 target[k] = ev[k]
         if target.get("approx") and not ev.get("approx") and ev.get("lat") is not None:

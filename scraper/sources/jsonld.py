@@ -10,7 +10,7 @@ import os
 import re
 import time
 from datetime import datetime, timedelta
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
 
@@ -88,6 +88,7 @@ def _location(loc):
         except (TypeError, ValueError):
             return None
     return {
+        "url": _text(loc.get("url")) or _text(loc.get("sameAs")),
         "venue": loc.get("name"),
         "address": street,
         "city": city,
@@ -121,7 +122,12 @@ def to_event(o, src, page_url):
     if isinstance(image, dict):
         image = image.get("url")
     url = _text(o.get("url")) or page_url
+    # A venue link only counts when it points away from the source site itself.
+    venue_url = loc.get("url") if isinstance(loc.get("url"), str) else None
+    if venue_url and urlparse(urljoin(page_url, venue_url)).netloc == urlparse(page_url).netloc:
+        venue_url = None
     return make_event(
+        venue_url=venue_url or src.get("venue_url"),
         title=o.get("name"),
         start=st,
         end=parse_dt(o.get("endDate")),

@@ -165,11 +165,11 @@
       $("results").innerHTML = list.map((e) => `
         <li class="ev ${e.kind === "festival" ? "fest" : ""}" data-id="${e.id}" data-v="${vkey(e)}">
           <span class="time">${esc(timeCell(e))}</span>
-          <h2><a href="${esc(e.sources[0].url)}" target="_blank" rel="noopener">${esc(e.title)}</a></h2>
+          <h2><a href="${esc(e.venue_url || e.sources[0].url)}" target="_blank" rel="noopener">${esc(e.title)}</a></h2>
           <span class="km">${e.km < 1 ? "<1" : Math.round(e.km)} km</span>
           <span class="place">${esc([e.venue, e.city].filter(Boolean).join(", "))}${e.approx ? ' <span class="approx">(locatie bij benadering)</span>' : ""}</span>
           ${e.artists.length ? `<p class="lineup">${esc(e.artists.slice(0, 8).join(", "))}${e.artists.length > 8 ? ` en ${e.artists.length - 8} meer` : ""}</p>` : ""}
-          <div class="links">${e.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join("")}</div>
+          <div class="links">${e.venue_url ? `<a href="${esc(e.venue_url)}" target="_blank" rel="noopener">${esc(e.venue || "Zaal")}</a>` : ""}${e.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join("")}</div>
         </li>`).join("");
     }
     drawMap(list);

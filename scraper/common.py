@@ -105,12 +105,24 @@ def make_event(**kw):
         "artists": [a for a in (kw.get("artists") or []) if a][:40],
         "genres": kw.get("genres") or [],
         "image": kw.get("image"),
+        "venue_url": clean_url(kw.get("venue_url")),
         "attending": kw.get("attending"),
         "sources": [{"name": kw["source"], "url": kw["url"]}],
     }
     if (end_date - start.date()).days >= 1 or "festival" in norm(ev["title"]):
         ev["kind"] = "festival"
     return ev
+
+
+def clean_url(u):
+    if not u or not isinstance(u, str):
+        return None
+    u = u.strip()
+    if not u:
+        return None
+    if not re.match(r"^https?://", u):
+        u = "https://" + u.lstrip("/")
+    return u
 
 
 def event_id(ev):
