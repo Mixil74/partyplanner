@@ -23,6 +23,13 @@
   "lat": 52.312162,
   "lon": 4.944669
  },
+ "ahoy|rotterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.8832963,
+  "lon": 4.4883655,
+  "q": "Ahoy, Ahoyweg 10, Rotterdam"
+ },
  "akhnaton|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
@@ -34,6 +41,41 @@
   "how": "source",
   "lat": 52.394054,
   "lon": 4.851419
+ },
+ "amstel voor carre|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3625938,
+  "lon": 4.9037756,
+  "q": "Amstel 111, Amsterdam"
+ },
+ "amstelveld|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3621972,
+  "lon": 4.8966302,
+  "q": "Amstelveld 12, Amsterdam"
+ },
+ "amsterdam centrum|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3701984,
+  "lon": 4.892168,
+  "q": "Amsterdam centrum, Rokin, Amsterdam"
+ },
+ "amsterdamse bos zuid|amstelveen": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3061689,
+  "lon": 4.8166314,
+  "q": "Nieuwe Meerlaan 1, Amstelveen"
+ },
+ "amsterdamse bos|amstelveen": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.320119,
+  "lon": 4.8571055,
+  "q": "Amsterdamse Bos, Amsterdamse Bos, Amstelveen"
  },
  "antia|7511 el": {
   "city": "7511 EL",
@@ -53,11 +95,27 @@
   "lat": 52.22,
   "lon": 6.89
  },
+ "aquabest|best": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.4994449,
+  "lon": 5.4336436,
+  "q": "Ekkersweijer 1, Best"
+ },
  "area 51|eindhoven": {
   "city": "Eindhoven",
   "how": "source",
   "lat": 51.449123,
   "lon": 5.456807
+ },
+ "area51|eindhoven": {
+  "miss": true
+ },
+ "arenapark|amsterdam": {
+  "miss": true
+ },
+ "asterdplas|breda": {
+  "miss": true
  },
  "autotron|rosmalen": {
   "city": "Rosmalen",
@@ -70,6 +128,16 @@
   "how": "source",
   "lat": 52.34,
   "lon": 4.92
+ },
+ "bajes|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3372503,
+  "lon": 4.9253277,
+  "q": "H.J.E. Wenckebachweg 48, Amsterdam"
+ },
+ "bakel centrum|bakel": {
+  "miss": true
  },
  "bambooz|rotterdam": {
   "city": "Rotterdam",
@@ -96,6 +164,19 @@
   "lat": 52.09289,
   "lon": 5.116801
  },
+ "bavaria brouwerij|lieshout": {
+  "miss": true
+ },
+ "beachclub fuel|bloemendaal": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.4012448,
+  "lon": 4.544071,
+  "q": "Zeeweg 86c, Bloemendaal"
+ },
+ "beekse bergen|hilvarenbeek": {
+  "miss": true
+ },
  "beest boulders breda|breda": {
   "city": "Breda",
   "how": "source",
@@ -107,6 +188,26 @@
   "how": "source",
   "lat": 52,
   "lon": 5
+ },
+ "berkendonk|helmond": {
+  "miss": true
+ },
+ "bernie s beach club|zandvoort": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3926294,
+  "lon": 4.5376406,
+  "q": "Boulevard Barnaart 65, Zandvoort"
+ },
+ "bevrijdingspark|uden": {
+  "miss": true
+ },
+ "bijhuub|alkmaar": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.6012539,
+  "lon": 4.7368818,
+  "q": "Nijenburgerweg 5, Alkmaar"
  },
  "bimhuis|amsterdam": {
   "city": "Amsterdam",
@@ -138,6 +239,9 @@
   "lat": 51.70109,
   "lon": 5.29032
  },
+ "brabantpark|etten leur": {
+  "miss": true
+ },
  "brasserie polderfabriek|all": {
   "city": "All",
   "how": "source",
@@ -156,11 +260,35 @@
   "lat": 51.852782,
   "lon": 5.847897
  },
+ "breda airport|bosschenhoofd": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.555139,
+  "lon": 4.549691,
+  "q": "Pastoor van Breugelstraat 93, Bosschenhoofd"
+ },
+ "breda centrum|breda": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.5864334,
+  "lon": 4.7744805,
+  "q": "Waterstraat, Breda"
+ },
+ "breepark|breda": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.5811823,
+  "lon": 4.8351275,
+  "q": "Breepark, Bavelseparklaan, Breda"
+ },
  "bret|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
   "lat": 52.39007,
   "lon": 4.837281
+ },
+ "brieltjenspolder|made": {
+  "miss": true
  },
  "cafe de kram|eindhoven": {
   "city": "Eindhoven",
@@ -179,6 +307,27 @@
   "how": "source",
   "lat": 52.353711,
   "lon": 4.911916
+ },
+ "chasseveld|breda": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.5893385,
+  "lon": 4.7851819,
+  "q": "Chasséveld, Chasséveld 15, Breda"
+ },
+ "christoffel plantijngracht|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3602217,
+  "lon": 4.8156522,
+  "q": "Christoffel Plantijngracht 4, Amsterdam"
+ },
+ "chv noordkade|veghel": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.6158495,
+  "lon": 5.5296712,
+  "q": "Verlengde Noordkade 10-12, Veghel"
  },
  "club holy moly|all": {
   "city": "All",
@@ -264,6 +413,9 @@
   "lat": 51.9058,
   "lon": 4.486731
  },
+ "cruise terminal|rotterdam": {
+  "miss": true
+ },
  "de avenue|all": {
   "city": "All",
   "how": "source",
@@ -276,17 +428,30 @@
   "lat": 51.586533,
   "lon": 4.774624
  },
+ "de boulevard|bergen op zoom": {
+  "miss": true
+ },
  "de fik garden|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
   "lat": 52.34,
   "lon": 4.84
  },
+ "de haven breda|breda": {
+  "miss": true
+ },
  "de helling|utrecht": {
   "city": "Utrecht",
   "how": "source",
   "lat": 52.076832,
   "lon": 5.121748
+ },
+ "de molenheide|mill": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.6758557,
+  "lon": 5.7815357,
+  "q": "Frederiksweg, Mill"
  },
  "de perifeer|all": {
   "city": "All",
@@ -299,6 +464,16 @@
   "how": "source",
   "lat": 52.25,
   "lon": 6.17
+ },
+ "de roost|erp": {
+  "miss": true
+ },
+ "de rozeboom|bovenkarspel": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.7052191,
+  "lon": 5.2462508,
+  "q": "De Rozeboom, De Gouw, Bovenkarspel"
  },
  "de ruijterkade 14|amsterdam": {
   "city": "Amsterdam",
@@ -336,6 +511,33 @@
   "lat": 51.855862,
   "lon": 5.838472
  },
+ "de ven|velsen zuid": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.4529957,
+  "lon": 4.6651021,
+  "q": "De Ven 2, Velsen-Zuid"
+ },
+ "de weijver|hoogwoud": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.710229,
+  "lon": 4.9353472,
+  "q": "De Weijver, Hoogwoud"
+ },
+ "de wilgenspot|reusel": {
+  "miss": true
+ },
+ "deelplan houtrak|halfweg": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.385367,
+  "lon": 4.7474437,
+  "q": "Haarlemmerstraatweg 7, Halfweg"
+ },
+ "den bosch centrum|den bosch": {
+  "miss": true
+ },
  "doka|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
@@ -355,11 +557,20 @@
   "lon": 4.870275,
   "q": "Bilderdijkstraat 46H, Amsterdam, 1052NB, Amsterdam"
  },
+ "e3 strand|eersel": {
+  "miss": true
+ },
+ "eersel postelseweg|eersel": {
+  "miss": true
+ },
  "effenaar|eindhoven": {
   "city": "Eindhoven",
   "how": "source",
   "lat": 51.441582,
   "lon": 5.483626
+ },
+ "eindhoven centrum|eindhoven": {
+  "miss": true
  },
  "eindhoven|eindhoven": {
   "city": null,
@@ -374,6 +585,9 @@
   "lat": 52.09755,
   "lon": 5.114475
  },
+ "engelermeer|den bosch": {
+  "miss": true
+ },
  "escape delux club|amsterdam": {
   "city": null,
   "how": "nominatim",
@@ -381,12 +595,56 @@
   "lon": 4.9023195,
   "q": "Amstel 70, 1017 AC Amsterdam, Amsterdam"
  },
+ "evenemententerrein julianadorp|julianadorp": {
+  "miss": true
+ },
  "export|rotterdam": {
   "city": null,
   "how": "nominatim",
   "lat": 51.9080646,
   "lon": 4.4334052,
   "q": "Keilestraat 7E, 3029 BP, Rotterdam, Rotterdam"
+ },
+ "festivalterrein kaatsheuvel|kaatsheuvel": {
+  "miss": true
+ },
+ "festivalterrein koggeweg|hem": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.658739,
+  "lon": 5.193836,
+  "q": "Koggeweg 45C, Hem"
+ },
+ "festivalterrein t zand|t zand": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.8333107,
+  "lon": 4.761657,
+  "q": "Koning Willem II weg 4, 't Zand"
+ },
+ "flevopark|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3584588,
+  "lon": 4.9448487,
+  "q": "Flevopark, Valentijnkade, Amsterdam"
+ },
+ "gaasperpark|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3137763,
+  "lon": 4.9828775,
+  "q": "Kromwijkdreef 13, Amsterdam"
+ },
+ "gaasperplas|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3102054,
+  "lon": 4.9861588,
+  "q": "Gaasperplas, Gaasperpark, Amsterdam"
+ },
+ "galderse meren|galder": {
+  "miss": true
  },
  "garage noord|amsterdam": {
   "city": "Amsterdam",
@@ -406,6 +664,13 @@
   "lat": 52.3867571,
   "lon": 4.8692403,
   "q": "Klönneplein 1, 1014 DD Amsterdam, Netherlands, Amsterdam"
+ },
+ "geestmerambacht|koedijk": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.681574,
+  "lon": 4.7530942,
+  "q": "Nauertogt 9, Koedijk"
  },
  "gietijzer utrecht|utrecht": {
   "city": null,
@@ -450,6 +715,20 @@
   "lat": 52.390513,
   "lon": 4.830901
  },
+ "haarlemmermeerse bos|hoofddorp": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3217274,
+  "lon": 4.6650216,
+  "q": "Bosweg 17, Hoofddorp"
+ },
+ "hal 25|alkmaar": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.6377201,
+  "lon": 4.7503242,
+  "q": "Pettemerstraat 15, Alkmaar"
+ },
  "hal 4 aan de maas|rotterdam": {
   "city": "Rotterdam",
   "how": "source",
@@ -466,11 +745,31 @@
   "lon": 4.3710315,
   "q": "Schieweg 15B, 2627 AN Delft, Delft"
  },
+ "havenpark|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3956502,
+  "lon": 4.7786763,
+  "q": "Scharenburg, Amsterdam"
+ },
+ "heibloemsedijk|heeswijk": {
+  "miss": true
+ },
+ "hemelrijk|volkel": {
+  "miss": true
+ },
  "hemkade 48|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
   "lat": 52,
   "lon": 5
+ },
+ "hemkade 48|zaandam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.4221861,
+  "lon": 4.8196378,
+  "q": "Hemkade 48, Zaandam"
  },
  "het dorp|amsterdam": {
   "city": null,
@@ -492,11 +791,39 @@
   "lat": 52.364415,
   "lon": 4.858947
  },
+ "het twiske|oostzaan": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.4479603,
+  "lon": 4.8834399,
+  "q": "De Noorderlaaik 1, Oostzaan"
+ },
+ "holy moly|breda": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.5888088,
+  "lon": 4.7746901,
+  "q": "Torenstraat 17, Breda"
+ },
+ "hooghe heeren|hoogwoud": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.7188853,
+  "lon": 4.9405929,
+  "q": "Herenweg 60, Hoogwoud"
+ },
  "houtbaar haarlem|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
   "lat": 52.38,
   "lon": 4.67
+ },
+ "houtse heuvel|den hout": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.6603577,
+  "lon": 4.8127171,
+  "q": "Houtse Heuvel, Houtse Heuvel, Den Hout"
  },
  "huis van iemand anders|amsterdam": {
   "city": "Amsterdam",
@@ -522,6 +849,12 @@
   "lat": 52.41154,
   "lon": 4.87756
  },
+ "ijssportcentrum eindhoven|eindhoven": {
+  "miss": true
+ },
+ "ijzeren man|eindhoven": {
+  "miss": true
+ },
  "ingang|amsterdam": {
   "miss": true
  },
@@ -543,6 +876,13 @@
   "lat": 52.08454,
   "lon": 5.10408
  },
+ "jan van galenstraat|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3726582,
+  "lon": 4.8352937,
+  "q": "Jan van Galenstraat, Jan van Galenstraat 315, Amsterdam"
+ },
  "jimmy woo|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
@@ -554,6 +894,20 @@
   "how": "source",
   "lat": 52.366478,
   "lon": 4.897596
+ },
+ "julianapark hoorn|hoorn": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.6391221,
+  "lon": 5.0707538,
+  "q": "Nieuwe Wal 4, Hoorn"
+ },
+ "kaap oost|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3719029,
+  "lon": 4.9738637,
+  "q": "IJdijk 10, Amsterdam"
  },
  "kaapse maria|rotterdam": {
   "city": "Rotterdam",
@@ -585,17 +939,37 @@
   "lat": 51.447642,
   "lon": 5.45851
  },
+ "kloosterpark|schijndel": {
+  "miss": true
+ },
  "koda|rotterdam": {
   "city": "Rotterdam",
   "how": "source",
   "lat": 51.91,
   "lon": 4.51
  },
+ "koepelhal|tilburg": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.5605692,
+  "lon": 5.0920308,
+  "q": "NS-Plein, Tilburg"
+ },
  "laak|den haag": {
   "city": "Den Haag",
   "how": "source",
   "lat": 52.06,
   "lon": 4.32
+ },
+ "landsard beach|eindhoven": {
+  "miss": true
+ },
+ "leidseplein|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3639825,
+  "lon": 4.8833237,
+  "q": "Leidseplein 15, Amsterdam"
  },
  "lofi|amsterdam": {
   "city": "Amsterdam",
@@ -608,6 +982,9 @@
   "how": "source",
   "lat": 51.94,
   "lon": 4.48
+ },
+ "lukwelpark|oosterhout": {
+  "miss": true
  },
  "luxor live|all": {
   "city": "All",
@@ -633,6 +1010,13 @@
   "lat": 52.384098,
   "lon": 4.902859
  },
+ "meerpark|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3492761,
+  "lon": 4.9445667,
+  "q": "Radioweg 64, Amsterdam"
+ },
  "melkweg|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
@@ -651,6 +1035,9 @@
   "lat": 51.584489,
   "lon": 4.779139
  },
+ "mob complex|tilburg": {
+  "miss": true
+ },
  "mono|rotterdam": {
   "city": "Rotterdam",
   "how": "source",
@@ -663,11 +1050,21 @@
   "lat": 52.385615,
   "lon": 4.927931
  },
+ "museumplein|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3567527,
+  "lon": 4.8827616,
+  "q": "Museumplein 11, Amsterdam"
+ },
  "muziekgebouw aan t ij|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
   "lat": 52.378054,
   "lon": 4.912666
+ },
+ "muziekgebouw eindhoven|eindhoven": {
+  "miss": true
  },
  "muziekgieterij|all": {
   "city": "All",
@@ -692,6 +1089,20 @@
   "how": "source",
   "lat": 52,
   "lon": 5
+ },
+ "ndsm werf|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.4007194,
+  "lon": 4.8936546,
+  "q": "NDSM-Plein 28, Amsterdam"
+ },
+ "nelson mandelapark|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3059355,
+  "lon": 4.9698741,
+  "q": "Reigersbospad, Amsterdam"
  },
  "noorderlicht cafe|amsterdam": {
   "city": "Amsterdam",
@@ -727,6 +1138,27 @@
   "lat": 52.35434,
   "lon": 4.855343
  },
+ "oliva|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3664204,
+  "lon": 4.8967011,
+  "q": "Rembrandtplein 17, Amsterdam"
+ },
+ "olympisch stadion|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3438073,
+  "lon": 4.8551128,
+  "q": "Olympisch Stadion 2, Amsterdam"
+ },
+ "omweg|assendelft": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.486666,
+  "lon": 4.7644396,
+  "q": "Omweg, Assendelft"
+ },
  "onder hans|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
@@ -738,6 +1170,23 @@
   "how": "source",
   "lat": 52.360845,
   "lon": 4.918902
+ },
+ "oosterpark|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3586644,
+  "lon": 4.91699,
+  "q": "Oosterpark, Oosterpark, Amsterdam"
+ },
+ "oosterplas|den bosch": {
+  "miss": true
+ },
+ "orangerie|den bosch": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.6903671,
+  "lon": 5.3081759,
+  "q": "Sint Josephstraat 15, Den Bosch"
  },
  "orchid house|amsterdam": {
   "city": "Amsterdam",
@@ -762,6 +1211,13 @@
   "how": "source",
   "lat": 51.69,
   "lon": 5.31
+ },
+ "paal 17|de koog": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 53.0802342,
+  "lon": 4.7348676,
+  "q": "Paal 17, De Koog"
  },
  "panama|amsterdam": {
   "city": "Amsterdam",
@@ -793,6 +1249,20 @@
   "lat": 52.383305,
   "lon": 4.903617
  },
+ "park vredeoord|dongen": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.6292011,
+  "lon": 4.9386406,
+  "q": "Hoge Ham, Dongen"
+ },
+ "paterskerk|eindhoven": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.4382576,
+  "lon": 5.4836742,
+  "q": "Tramstraat 37, Eindhoven"
+ },
  "patronaat|all": {
   "city": "All",
   "how": "source",
@@ -804,6 +1274,20 @@
   "how": "source",
   "lat": 52.38,
   "lon": 4.63
+ },
+ "pelmolenpad|hoorn": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.6446556,
+  "lon": 5.0500726,
+  "q": "Pelmolenpad 2B, Hoorn"
+ },
+ "pettelaarse schans|den bosch": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.6759198,
+  "lon": 5.3249509,
+  "q": "De Pettelaarse Schans 1, Den Bosch"
  },
  "pier 14|amsterdam": {
   "city": null,
@@ -836,6 +1320,20 @@
   "lat": 51.45,
   "lon": 5.46
  },
+ "poppodium 013|tilburg": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.5577376,
+  "lon": 5.0928392,
+  "q": "Veemarktstraat 44, Tilburg"
+ },
+ "poppodium de pul|uden": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.6632358,
+  "lon": 5.610296,
+  "q": "Kapelstraat 13, Uden"
+ },
  "poppodium grenswerk|all": {
   "city": "All",
   "how": "source",
@@ -848,11 +1346,25 @@
   "lat": 51.371067,
   "lon": 6.168374
  },
+ "prinsengracht|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.371979,
+  "lon": 4.8847268,
+  "q": "Prinsengracht, Prinsengracht, Amsterdam"
+ },
  "q factory|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
   "lat": 52.357355,
   "lon": 4.930383
+ },
+ "raamse akkers|haaren": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.6131481,
+  "lon": 5.2181597,
+  "q": "Raamse Akkers 15, Haaren"
  },
  "radio radio|amsterdam": {
   "city": "Amsterdam",
@@ -872,11 +1384,39 @@
   "lat": 52.345486,
   "lon": 4.826431
  },
+ "rai|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3412264,
+  "lon": 4.8899065,
+  "q": "Europaplein 24, Amsterdam"
+ },
+ "reguliersdwarsstraat|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3668071,
+  "lon": 4.889217,
+  "q": "Reguliersdwarsstraat, Reguliersdwarsstraat 114, Amsterdam"
+ },
+ "rembrandtpark|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3686342,
+  "lon": 4.8491233,
+  "q": "Orteliuskade 57, Amsterdam"
+ },
  "reverse rotterdam|rotterdam": {
   "city": "Rotterdam",
   "how": "source",
   "lat": 51.925462,
   "lon": 4.475427
+ },
+ "riekerhaven|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3425858,
+  "lon": 4.844749,
+  "q": "Riekerhaven, Amsterdam"
  },
  "rolluik|nijmegen": {
   "city": "Nijmegen",
@@ -884,11 +1424,21 @@
   "lat": 51.84,
   "lon": 5.86
  },
+ "ruigoord|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.413382,
+  "lon": 4.7457459,
+  "q": "Ruigoord, Ruigoord 76, Amsterdam"
+ },
  "ruis alkmaar|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
   "lat": 53,
   "lon": 5
+ },
+ "scouting lierop|lierop": {
+  "miss": true
  },
  "shelter amsterdam|amsterdam": {
   "city": "Amsterdam",
@@ -914,11 +1464,51 @@
   "lat": 52.385447,
   "lon": 4.925604
  },
+ "sloterpark|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3700186,
+  "lon": 4.8171202,
+  "q": "President Allendelaan 3, Amsterdam"
+ },
  "sociaal centrum onderstroom|den haag": {
   "city": "Den Haag",
   "how": "source",
   "lat": 52.07,
   "lon": 4.31
+ },
+ "spaarnwoude|velsen zuid": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.4411256,
+  "lon": 4.670353,
+  "q": "Oostbroekerweg 1, Velsen-Zuid"
+ },
+ "spinola|breda": {
+  "miss": true
+ },
+ "spoorzone013|tilburg": {
+  "miss": true
+ },
+ "sportpark d n donk|elshout": {
+  "miss": true
+ },
+ "sportpark uden|uden": {
+  "miss": true
+ },
+ "stadhuisplein|eindhoven": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.4344907,
+  "lon": 5.4804933,
+  "q": "Stadhuisplein, Stadhuisplein, Eindhoven"
+ },
+ "stadspark t zoet|breda": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.5935202,
+  "lon": 4.7705757,
+  "q": "Markkade, Breda"
  },
  "stage music cafe|eindhoven": {
   "city": "Eindhoven",
@@ -1013,6 +1603,13 @@
   "lat": 52.395888,
   "lon": 4.855274
  },
+ "tilburgse spoorzone|tilburg": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.5618606,
+  "lon": 5.0871907,
+  "q": "Burgemeester Brokxlaan, Tilburg"
+ },
  "time is the new space|rotterdam": {
   "city": "Rotterdam",
   "how": "source",
@@ -1046,11 +1643,25 @@
  "treehouse ndsm|amsterdam": {
   "miss": true
  },
+ "tuinen van west|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3659927,
+  "lon": 4.8670164,
+  "q": "Tuinen van West, Amsterdam"
+ },
  "van nelle fabriek|rotterdam": {
   "city": "Rotterdam",
   "how": "source",
   "lat": 51.923689,
   "lon": 4.432139
+ },
+ "veerplas|haarlem": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3874003,
+  "lon": 4.6733101,
+  "q": "A. Hofmanweg 62, Haarlem"
  },
  "veronica schip|amsterdam": {
   "city": "Amsterdam",
@@ -1058,11 +1669,21 @@
   "lat": 52.401372,
   "lon": 4.890246
  },
+ "vibes|eindhoven": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.4431121,
+  "lon": 5.4759348,
+  "q": "Lardinoisstraat 8, Eindhoven"
+ },
  "w hotel amsterdam|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
   "lat": 52.372801,
   "lon": 4.889773
+ },
+ "walsbergseweg|deurne": {
+  "miss": true
  },
  "warehouse elementenstraat|amsterdam": {
   "city": "Amsterdam",
@@ -1082,6 +1703,27 @@
   "lat": 52.3959849,
   "lon": 4.8784789,
   "q": "Danzigerkade 1, 1013 AP Amsterdam, Amsterdam"
+ },
+ "westermarkt|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3740697,
+  "lon": 4.8840472,
+  "q": "Westermarkt, Westermarkt, Amsterdam"
+ },
+ "westerpark|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.386145,
+  "lon": 4.8753523,
+  "q": "Haarlemmerweg 4, Amsterdam"
+ },
+ "westerstraat|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3789055,
+  "lon": 4.8853349,
+  "q": "Westerstraat 30-H, Amsterdam"
  },
  "westweelde|amsterdam": {
   "city": "Amsterdam",
@@ -1106,6 +1748,9 @@
   "how": "source",
   "lat": 52.16032,
   "lon": 4.510269
+ },
+ "wilhelminaveld|bergen op zoom": {
+  "miss": true
  },
  "willemeen|all": {
   "city": "All",
@@ -1143,10 +1788,24 @@
   "lat": 53.21217,
   "lon": 6.537011
  },
+ "ziggo dome|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3162524,
+  "lon": 4.9384434,
+  "q": "De Passage 100, Amsterdam"
+ },
  "zojazz stage|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
   "lat": 52.31,
   "lon": 4.95
+ },
+ "zwembad waarland|waarland": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.7238949,
+  "lon": 4.8266976,
+  "q": "Jonkerstraat 23, Waarland"
  }
 }

@@ -1,42 +1,185 @@
 {
- "generated": "2026-12-02T14:32",
- "seconds": 64,
+ "generated": "2026-12-02T14:46",
+ "seconds": 831,
  "raw_per_source": {
   "Resident Advisor": 610,
+  "Follow the Beat": 249,
   "Techno Airlines": 175
  },
  "listed_per_source": {
   "Resident Advisor": 610,
-  "Techno Airlines": 91
+  "Techno Airlines": 91,
+  "Follow the Beat": 229
  },
- "total": 603,
- "without_location": [],
+ "total": 807,
+ "without_location": [
+  {
+   "title": "Julianapop",
+   "venue": "Evenemententerrein Julianadorp",
+   "city": "Julianadorp",
+   "url": "https://followthebeat.nl/festivals/julianapop/"
+  },
+  {
+   "title": "KOZ-Festival",
+   "venue": "Walsbergseweg",
+   "city": "Deurne",
+   "url": "https://followthebeat.nl/festivals/koz-festival/"
+  },
+  {
+   "title": "Fairytale Festival",
+   "venue": "Festivalterrein Kaatsheuvel",
+   "city": "Kaatsheuvel",
+   "url": "https://followthebeat.nl/festivals/fairytale-festival/"
+  },
+  {
+   "title": "Elsom Open Air",
+   "venue": "De Wilgenspot",
+   "city": "Reusel",
+   "url": "https://followthebeat.nl/festivals/elsom-open-air/"
+  },
+  {
+   "title": "Harmony of Hardcore",
+   "venue": "De Roost",
+   "city": "Erp",
+   "url": "https://followthebeat.nl/festivals/harmony-of-hardcore/"
+  },
+  {
+   "title": "7th Sunday",
+   "venue": "De Roost",
+   "city": "Erp",
+   "url": "https://followthebeat.nl/festivals/7th-sunday-festival/"
+  },
+  {
+   "title": "Play! Festival - The Original",
+   "venue": "Eersel Postelseweg",
+   "city": "Eersel",
+   "url": "https://followthebeat.nl/festivals/play-festival/"
+  },
+  {
+   "title": "Intents Festival",
+   "venue": "Sportpark d'n Donk",
+   "city": "Elshout",
+   "url": "https://followthebeat.nl/festivals/intents-festival/"
+  },
+  {
+   "title": "Eurosjopper Festival",
+   "venue": "Scouting Lierop",
+   "city": "Lierop",
+   "url": "https://followthebeat.nl/festivals/eurosjopper/"
+  },
+  {
+   "title": "Just Dance Outdoor",
+   "venue": "Brabantpark",
+   "city": "Etten-Leur",
+   "url": "https://followthebeat.nl/festivals/just-dance-outdoor/"
+  },
+  {
+   "title": "WiSH Outdoor",
+   "venue": "Bavaria Brouwerij",
+   "city": "Lieshout",
+   "url": "https://followthebeat.nl/festivals/wish-outdoor/"
+  },
+  {
+   "title": "Ploegendienst Festival",
+   "venue": "Galderse Meren",
+   "city": "Galder",
+   "url": "https://followthebeat.nl/festivals/ploegendienst-festival/"
+  },
+  {
+   "title": "Fuse StreetRock",
+   "venue": "Bakel centrum",
+   "city": "Bakel",
+   "url": "https://followthebeat.nl/festivals/fuse-streetrock/"
+  },
+  {
+   "title": "Dominator",
+   "venue": "E3 Strand",
+   "city": "Eersel",
+   "url": "https://followthebeat.nl/festivals/dominator/"
+  },
+  {
+   "title": "Paperclip Festival",
+   "venue": "E3 Strand",
+   "city": "Eersel",
+   "url": "https://followthebeat.nl/festivals/paperclip-festival/"
+  },
+  {
+   "title": "Waailand Outdoor",
+   "venue": "Brieltjenspolder",
+   "city": "Made",
+   "url": "https://followthebeat.nl/festivals/waailand-outdoor/"
+  },
+  {
+   "title": "24-uurs Solexrace Festival",
+   "venue": "Heibloemsedijk",
+   "city": "Heeswijk",
+   "url": "https://followthebeat.nl/festivals/24-uurs-solexrace-festival/"
+  },
+  {
+   "title": "Nirwana Tuinfeest",
+   "venue": "Scouting Lierop",
+   "city": "Lierop",
+   "url": "https://followthebeat.nl/festivals/nirwana-tuinfeest/"
+  },
+  {
+   "title": "FestyLand",
+   "venue": "Hemelrijk",
+   "city": "Volkel",
+   "url": "https://followthebeat.nl/festivals/festyland/"
+  },
+  {
+   "title": "Heerlijk Hemelrijk",
+   "venue": "Hemelrijk",
+   "city": "Volkel",
+   "url": "https://followthebeat.nl/festivals/heerlijk-hemelrijk/"
+  }
+ ],
  "log": [
-  "14:31:04 RA: nl/amsterdam = area 29",
-  "14:31:18 RA: nl/amsterdam: 419 events",
-  "14:31:19 RA: nl/rotterdam = area 174",
-  "14:31:22 RA: nl/rotterdam: 53 events",
-  "14:31:24 RA: nl/utrecht = area 175",
-  "14:31:27 RA: nl/utrecht: 54 events",
-  "14:31:28 RA: nl/eindhoven = area 177",
-  "14:31:30 RA: nl/eindhoven: 15 events",
-  "14:31:31 RA: nl/thehague = area 178",
-  "14:31:33 RA: nl/thehague: 17 events",
-  "14:31:34 RA: nl/nijmegen = area 672",
-  "14:31:36 RA: nl/nijmegen: 4 events",
-  "14:31:37 RA: nl/all = area 176",
-  "14:31:57 RA: nl/all: 48 events",
-  "14:31:57 Techno Airlines: https://www.technoairlines.com/events/amsterdam/2026-12: 25 JSON-LD events, 317 detaillinks tot nu toe",
-  "14:31:59 Techno Airlines: https://www.technoairlines.com/events/amsterdam/2027-01: 25 JSON-LD events, 406 detaillinks tot nu toe",
-  "14:32:00 Techno Airlines: https://www.technoairlines.com/events/rotterdam/2026-12: 25 JSON-LD events, 456 detaillinks tot nu toe",
-  "14:32:01 Techno Airlines: https://www.technoairlines.com/events/rotterdam/2027-01: 21 JSON-LD events, 462 detaillinks tot nu toe",
-  "14:32:03 Techno Airlines: https://www.technoairlines.com/events/utrecht/2026-12: 25 JSON-LD events, 505 detaillinks tot nu toe",
-  "14:32:04 Techno Airlines: https://www.technoairlines.com/events/utrecht/2027-01: 25 JSON-LD events, 517 detaillinks tot nu toe",
-  "14:32:06 Techno Airlines: https://www.technoairlines.com/events/eindhoven/2026-12: 19 JSON-LD events, 527 detaillinks tot nu toe",
-  "14:32:07 Techno Airlines: https://www.technoairlines.com/events/eindhoven/2027-01: 10 JSON-LD events, 530 detaillinks tot nu toe",
-  "14:32:07 Techno Airlines: 175 events binnen de periode",
-  "14:32:07 Ruw: 785 events uit {'Resident Advisor': 610, 'Techno Airlines': 175}",
-  "14:32:07 Geocoder: 0 nieuwe opzoekingen",
-  "14:32:09 Na ontdubbelen: 603; zonder locatie weggelaten: 0"
+  "14:33:07 RA: nl/amsterdam = area 29",
+  "14:33:20 RA: nl/amsterdam: 419 events",
+  "14:33:22 RA: nl/rotterdam = area 174",
+  "14:33:25 RA: nl/rotterdam: 53 events",
+  "14:33:26 RA: nl/utrecht = area 175",
+  "14:33:29 RA: nl/utrecht: 54 events",
+  "14:33:31 RA: nl/eindhoven = area 177",
+  "14:33:32 RA: nl/eindhoven: 15 events",
+  "14:33:34 RA: nl/thehague = area 178",
+  "14:33:35 RA: nl/thehague: 17 events",
+  "14:33:37 RA: nl/nijmegen = area 672",
+  "14:33:38 RA: nl/nijmegen: 4 events",
+  "14:33:40 RA: nl/all = area 176",
+  "14:33:59 RA: nl/all: 48 events",
+  "14:34:00 Follow the Beat: https://followthebeat.nl/provincies/: 0 JSON-LD events, 2 detaillinks tot nu toe",
+  "14:34:01 Follow the Beat: https://followthebeat.nl/provincies/noord-holland/: 0 JSON-LD events, 139 detaillinks tot nu toe",
+  "14:34:03 Follow the Beat: https://followthebeat.nl/provincies/noord-brabant/: 0 JSON-LD events, 247 detaillinks tot nu toe",
+  "14:34:04 Follow the Beat: https://followthebeat.nl/provincies/zuid-holland/: 0 JSON-LD events, 330 detaillinks tot nu toe",
+  "14:34:06 Follow the Beat: https://followthebeat.nl/provincies/gelderland/: 0 JSON-LD events, 371 detaillinks tot nu toe",
+  "14:34:07 Follow the Beat: https://followthebeat.nl/provincies/utrecht-provincie/: 0 JSON-LD events, 402 detaillinks tot nu toe",
+  "14:34:09 Follow the Beat: https://followthebeat.nl/provincies/groningen-provincie/: 0 JSON-LD events, 420 detaillinks tot nu toe",
+  "14:34:10 Follow the Beat: https://followthebeat.nl/provincies/limburg/: 0 JSON-LD events, 438 detaillinks tot nu toe",
+  "14:34:12 Follow the Beat: https://followthebeat.nl/provincies/overijssel/: 0 JSON-LD events, 454 detaillinks tot nu toe",
+  "14:34:13 Follow the Beat: https://followthebeat.nl/provincies/friesland/: 0 JSON-LD events, 469 detaillinks tot nu toe",
+  "14:34:14 Follow the Beat: https://followthebeat.nl/provincies/zeeland/: 0 JSON-LD events, 476 detaillinks tot nu toe",
+  "14:34:16 Follow the Beat: https://followthebeat.nl/provincies/flevoland/: 0 JSON-LD events, 481 detaillinks tot nu toe",
+  "14:34:17 Follow the Beat: https://followthebeat.nl/provincies/drenthe/: 0 JSON-LD events, 485 detaillinks tot nu toe",
+  "14:40:33 Follow the Beat: 485 detaillinks, 250 opgehaald, 0 uit cache",
+  "14:40:33 Follow the Beat: 249 events binnen de periode",
+  "14:40:33 Techno Airlines: https://www.technoairlines.com/events/amsterdam/2026-12: 25 JSON-LD events, 317 detaillinks tot nu toe",
+  "14:40:34 Techno Airlines: https://www.technoairlines.com/events/amsterdam/2027-01: 25 JSON-LD events, 406 detaillinks tot nu toe",
+  "14:40:36 Techno Airlines: https://www.technoairlines.com/events/rotterdam/2026-12: 25 JSON-LD events, 456 detaillinks tot nu toe",
+  "14:40:37 Techno Airlines: https://www.technoairlines.com/events/rotterdam/2027-01: 21 JSON-LD events, 462 detaillinks tot nu toe",
+  "14:40:39 Techno Airlines: https://www.technoairlines.com/events/utrecht/2026-12: 25 JSON-LD events, 505 detaillinks tot nu toe",
+  "14:40:41 Techno Airlines: https://www.technoairlines.com/events/utrecht/2027-01: 25 JSON-LD events, 517 detaillinks tot nu toe",
+  "14:40:43 Techno Airlines: https://www.technoairlines.com/events/eindhoven/2026-12: 19 JSON-LD events, 527 detaillinks tot nu toe",
+  "14:40:44 Techno Airlines: https://www.technoairlines.com/events/eindhoven/2027-01: 10 JSON-LD events, 530 detaillinks tot nu toe",
+  "14:40:44 Techno Airlines: 175 events binnen de periode",
+  "14:40:44 Ruw: 1034 events uit {'Resident Advisor': 610, 'Follow the Beat': 249, 'Techno Airlines': 175}",
+  "14:41:11 geocoder: 'Oliva, Rembrandtplein 17, Amsterdam' mislukt: 503 Server Error: first byte timeout for url: https://nominatim.openstreetmap.org/search?q=Oliva%2C+Rembrandtplein+17%2C+Amsterdam&format=jsonv2&limit=1&countrycodes=nl%2Cbe",
+  "14:42:13 geocoder: 'Westerpark, Haarlemmerweg 4, Amsterdam' mislukt: 503 Server Error: first byte timeout for url: https://nominatim.openstreetmap.org/search?q=Westerpark%2C+Haarlemmerweg+4%2C+Amsterdam&format=jsonv2&limit=1&countrycodes=nl%2Cbe",
+  "14:44:54 geocoder: 'Johan Cruijff Boulevard 202, Amsterdam' mislukt: 503 Server Error: first byte timeout for url: https://nominatim.openstreetmap.org/search?q=Johan+Cruijff+Boulevard+202%2C+Amsterdam&format=jsonv2&limit=1&countrycodes=nl%2Cbe",
+  "14:45:35 geocoder: 'Ketelhuisplein 18, Eindhoven' mislukt: 503 Server Error: first byte timeout for url: https://nominatim.openstreetmap.org/search?q=Ketelhuisplein+18%2C+Eindhoven&format=jsonv2&limit=1&countrycodes=nl%2Cbe",
+  "14:45:52 geocoder: 'Area51, Eindhoven' mislukt: 503 Server Error: first byte timeout for url: https://nominatim.openstreetmap.org/search?q=Area51%2C+Eindhoven&format=jsonv2&limit=1&countrycodes=nl%2Cbe",
+  "14:46:56 Geocoder: 150 nieuwe opzoekingen",
+  "14:46:57 Na ontdubbelen: 827; zonder locatie weggelaten: 20"
  ]
 }
