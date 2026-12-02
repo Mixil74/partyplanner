@@ -35,6 +35,12 @@
   "lat": 52.394054,
   "lon": 4.851419
  },
+ "antia|7511 el": {
+  "city": "7511 EL",
+  "how": "source",
+  "lat": 52.22,
+  "lon": 6.89
+ },
  "antia|all": {
   "city": "All",
   "how": "source",
@@ -416,6 +422,12 @@
  },
  "graanfabriek|all": {
   "city": "All",
+  "how": "source",
+  "lat": 53.214261,
+  "lon": 6.597548
+ },
+ "graanfabriek|groningen": {
+  "city": "Groningen",
   "how": "source",
   "lat": 53.214261,
   "lon": 6.597548
