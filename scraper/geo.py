@@ -36,6 +36,8 @@ class Geocoder:
         self.used = 0
         self.log = log
         self.cache = {}
+        self.started = time.time()
+        self.max_seconds = 15 * 60  # the rest is looked up next run
         if os.path.exists(cache_path):
             with open(cache_path, encoding="utf-8") as f:
                 self.cache = json.load(f)
@@ -46,7 +48,7 @@ class Geocoder:
 
     def _nominatim(self, q):
         """Returns a hit dict, MISS when OSM really has nothing, or None on error/budget."""
-        if self.used >= self.max:
+        if self.used >= self.max or time.time() - self.started > self.max_seconds:
             return None
         self.used += 1
         time.sleep(1.1)
