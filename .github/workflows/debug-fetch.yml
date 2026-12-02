@@ -1,0 +1,21 @@
+name: Debug - pagina's bekijken
+
+# Handmatig: laat zien wat een bron teruggeeft (status, JSON-LD, linkpatronen).
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "URL's, gescheiden door spaties"
+        required: true
+  push:
+    paths: [".github/workflows/debug-fetch.yml", "scraper/debug_fetch.py"]
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python -m scraper.debug_fetch ${{ github.event.inputs.urls || 'https://followthebeat.nl/agenda/genre/techno/ https://followthebeat.nl/ https://www.djguide.nl/ https://www.festivalinfo.nl/festivals/ https://partyflock.nl/' }}
