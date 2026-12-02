@@ -113,7 +113,7 @@ def test_listing_expand_and_detail_cache():
     cache = {}
     evs = jsonld.scrape_source(http, src, {"days_ahead": 30}, print, cache)
     assert [e["title"] for e in evs] == ["Fest"] and evs[0]["kind"] == "festival"
-    assert "description" not in cache["https://f.nl/festivals/fest/"]["o"][0]
+    assert cache["https://f.nl/festivals/fest/"]["o"][0]["description"] == "lang verhaal"
     http.pages.pop("https://f.nl/festivals/fest/")  # second run must come from cache
     evs2 = jsonld.scrape_source(http, src, {"days_ahead": 30}, print, cache)
     assert [e["title"] for e in evs2] == ["Fest"]

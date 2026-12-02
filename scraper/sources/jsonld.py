@@ -107,7 +107,25 @@ def _performers(o):
     return [(_text(x) or "").strip() for x in p if _text(x)]
 
 
+DANCE = re.compile(
+    r"techno|house|\bdj\b|\bdjs\b|dj's|rave|club|party|dance|dancing|drum ?(&|and|n) ?bass|\bdnb\b|jungle|garage"
+    r"|disco|hardstyle|hardcore|trance|electro|elektro|b2b|all ?night|\bedm\b|dubstep|afro|amapiano|ballroom|\bukg\b"
+    r"|breakbeat|\bbreaks\b|\bbass\b|psytrance|minimal|acid|italo|baile|reggaeton|dancehall"
+    r"|awakenings|dekmantel|verknipt|dgtl|time ?warp|loveland|mysteryland|defqon|thunderdome|q-dance|qlimax"
+    r"|soenda|straf_?werk|by the creek|into the woods|lente ?kabinet|wildeburg|draaimolen|elrow|toffler",
+    re.I)
+
+
+def is_dance(o):
+    """Rough check for dance events on mixed programmes (pop venues, festival sites)."""
+    parts = [o.get("name"), o.get("description"), o.get("genre"), o.get("keywords"), o.get("additionalType")]
+    text = " ".join(json.dumps(x, ensure_ascii=False) if not isinstance(x, str) else x for x in parts if x)
+    return bool(DANCE.search(text))
+
+
 def to_event(o, src, page_url):
+    if src.get("dance_only") and not is_dance(o):
+        return None
     st = parse_dt(o.get("startDate"))
     if not st:
         return None
@@ -228,7 +246,7 @@ def scrape_source(http, src, cfg, log, cache=None):
         fetched = cached = 0
         for durl in detail_urls:
             hit = cache.get(durl)
-            if hit and time.time() - hit["t"] < ttl:
+            if hit and hit.get("v") == 2 and time.time() - hit["t"] < ttl:
                 objs = hit["o"]
                 cached += 1
             elif fetched < max_details:
@@ -239,8 +257,9 @@ def scrape_source(http, src, cfg, log, cache=None):
                     continue
                 objs = objs[:1]  # first Event on a detail page is the page's own event
                 for o in objs:
-                    o.pop("description", None)  # keep the cache small
-                cache[durl] = {"t": time.time(), "o": objs}
+                    if isinstance(o.get("description"), str):
+                        o["description"] = o["description"][:600]  # enough for the dance filter
+                cache[durl] = {"t": time.time(), "o": objs, "v": 2}
                 fetched += 1
             else:
                 continue

@@ -35,6 +35,8 @@ ra:
 #   max_details   maximum aantal detailpagina's per run
 #   kind          club of festival (standaard voor deze bron)
 #   venue/city/lat/lon  standaardlocatie, handig voor clubsites
+#   venue_url     website van de zaal (wordt de hoofdlink bij een event)
+#   dance_only    alleen events met dance-woorden in titel/omschrijving (poppodia)
 jsonld_sources:
   - name: Partyflock
     site: https://partyflock.nl
@@ -51,6 +53,7 @@ jsonld_sources:
   - name: Follow the Beat
     site: https://followthebeat.nl
     kind: festival
+    dance_only: true         # ook metal, jaren-90 enz. op de site
     days_ahead: 365          # festivals plan je verder vooruit
     listing_urls:
       - https://followthebeat.nl/provincies/
@@ -95,3 +98,84 @@ jsonld_sources:
     lon: 4.9025
     listing_urls:
       - https://shelteramsterdam.nl/
+
+  # Poppodia: getest met 'Kandidaten testen' (2 dec 2026). Alleen de dance-avonden.
+  - name: Burgerweeshuis
+    site: https://www.burgerweeshuis.nl
+    kind: club
+    venue: Burgerweeshuis
+    city: Deventer
+    venue_url: https://www.burgerweeshuis.nl
+    dance_only: true
+    listing_urls:
+      - https://www.burgerweeshuis.nl
+
+  - name: De Helling
+    site: https://dehelling.nl
+    kind: club
+    venue: De Helling
+    city: Utrecht
+    venue_url: https://dehelling.nl/agenda
+    dance_only: true
+    listing_urls:
+      - https://dehelling.nl/agenda
+
+  - name: Doornroosje
+    site: https://www.doornroosje.nl
+    kind: club
+    venue: Doornroosje
+    city: Nijmegen
+    venue_url: https://www.doornroosje.nl/agenda
+    dance_only: true
+    listing_urls:
+      - https://www.doornroosje.nl/agenda
+
+  - name: Effenaar
+    site: https://www.effenaar.nl
+    kind: club
+    venue: Effenaar
+    city: Eindhoven
+    venue_url: https://www.effenaar.nl/agenda
+    dance_only: true
+    listing_urls:
+      - https://www.effenaar.nl/agenda
+
+  - name: Fluor
+    site: https://fluor033.nl
+    kind: club
+    venue: Fluor
+    city: Amersfoort
+    venue_url: https://fluor033.nl
+    dance_only: true
+    listing_urls:
+      - https://fluor033.nl
+
+  - name: Metropool
+    site: https://www.metropool.nl
+    kind: club
+    venue: Metropool
+    city: Hengelo
+    venue_url: https://www.metropool.nl/agenda
+    dance_only: true
+    listing_urls:
+      - https://www.metropool.nl/agenda
+
+  - name: Muziekgieterij
+    site: https://www.muziekgieterij.nl
+    kind: club
+    venue: Muziekgieterij
+    city: Maastricht
+    venue_url: https://www.muziekgieterij.nl
+    dance_only: true
+    listing_urls:
+      - https://www.muziekgieterij.nl
+
+  - name: Paard
+    site: https://www.paard.nl
+    kind: club
+    venue: Paard
+    city: Den Haag
+    venue_url: https://www.paard.nl
+    dance_only: true
+    listing_urls:
+      - https://www.paard.nl
