@@ -5,6 +5,12 @@
   "lat": 51.557648,
   "lon": 5.093004
  },
+ "013 poppodium|tilburg": {
+  "city": "Tilburg",
+  "how": "source",
+  "lat": 51.557648,
+  "lon": 5.093004
+ },
  "013|tilburg": {
   "city": "Tilburg",
   "how": "source",
@@ -31,6 +37,12 @@
  },
  "antia|all": {
   "city": "All",
+  "how": "source",
+  "lat": 52.22,
+  "lon": 6.89
+ },
+ "antia|the netherlands": {
+  "city": "the Netherlands",
   "how": "source",
   "lat": 52.22,
   "lon": 6.89
@@ -102,6 +114,12 @@
   "lat": 52.377395,
   "lon": 4.8942
  },
+ "brabanthallen|den bosch": {
+  "city": "Den Bosch",
+  "how": "source",
+  "lat": 51.70109,
+  "lon": 5.29032
+ },
  "brabanthallen|s hertogenbosch": {
   "city": "'s-Hertogenbosch",
   "how": "source",
@@ -110,6 +128,12 @@
  },
  "brasserie polderfabriek|all": {
   "city": "All",
+  "how": "source",
+  "lat": 52.16,
+  "lon": 4.56
+ },
+ "brasserie polderfabriek|leiderdorp": {
+  "city": "Leiderdorp",
   "how": "source",
   "lat": 52.16,
   "lon": 4.56
@@ -150,6 +174,12 @@
   "lat": 52,
   "lon": 5
  },
+ "club holy moly|breda": {
+  "city": "Breda",
+  "how": "source",
+  "lat": 52,
+  "lon": 5
+ },
  "club john doe|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
@@ -184,6 +214,13 @@
  "club royal|all": {
   "miss": true
  },
+ "club royal|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3657664,
+  "lon": 4.8972075,
+  "q": "Rembrandtplein 44, Amsterdam, Amsterdam"
+ },
  "club up|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
@@ -192,6 +229,12 @@
  },
  "complex maastricht|all": {
   "city": "All",
+  "how": "source",
+  "lat": 50.852306,
+  "lon": 5.697783
+ },
+ "complex maastricht|maastricht": {
+  "city": "Maastricht",
   "how": "source",
   "lat": 50.852306,
   "lon": 5.697783
@@ -215,6 +258,12 @@
   "lat": 51.586533,
   "lon": 4.774624
  },
+ "de avenue|breda": {
+  "city": "Breda",
+  "how": "source",
+  "lat": 51.586533,
+  "lon": 4.774624
+ },
  "de fik garden|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
@@ -233,6 +282,12 @@
   "lat": 52.25,
   "lon": 6.17
  },
+ "de perifeer|deventer": {
+  "city": "Deventer",
+  "how": "source",
+  "lat": 52.25,
+  "lon": 6.17
+ },
  "de ruijterkade 14|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
@@ -247,6 +302,12 @@
  },
  "de spot|all": {
   "city": "All",
+  "how": "source",
+  "lat": 51.498279,
+  "lon": 3.60856
+ },
+ "de spot|middelburg": {
+  "city": "Middelburg",
   "how": "source",
   "lat": 51.498279,
   "lon": 3.60856
@@ -347,8 +408,20 @@
   "lat": 52.1,
   "lon": 5.08
  },
+ "gietijzer|utrecht": {
+  "city": "Utrecht",
+  "how": "source",
+  "lat": 52.1,
+  "lon": 5.08
+ },
  "graanfabriek|all": {
   "city": "All",
+  "how": "source",
+  "lat": 53.214261,
+  "lon": 6.597548
+ },
+ "graanfabriek|groningen netherlands": {
+  "city": "Groningen Netherlands",
   "how": "source",
   "lat": 53.214261,
   "lon": 6.597548
@@ -367,6 +440,13 @@
  },
  "hal015 podium|all": {
   "miss": true
+ },
+ "hal015 podium|delft": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 51.9865861,
+  "lon": 4.3710315,
+  "q": "Schieweg 15B, 2627 AN Delft, Delft"
  },
  "hemkade 48|amsterdam": {
   "city": "Amsterdam",
@@ -517,6 +597,12 @@
   "lat": 51.983639,
   "lon": 5.904492
  },
+ "luxor live|arnhem": {
+  "city": "Arnhem",
+  "how": "source",
+  "lat": 51.983639,
+  "lon": 5.904492
+ },
  "maassilo|rotterdam": {
   "city": "Rotterdam",
   "how": "source",
@@ -541,6 +627,12 @@
   "lat": 51.584489,
   "lon": 4.779139
  },
+ "mezz|breda": {
+  "city": "Breda",
+  "how": "source",
+  "lat": 51.584489,
+  "lon": 4.779139
+ },
  "mono|rotterdam": {
   "city": "Rotterdam",
   "how": "source",
@@ -561,6 +653,12 @@
  },
  "muziekgieterij|all": {
   "city": "All",
+  "how": "source",
+  "lat": 50.857152,
+  "lon": 5.690318
+ },
+ "muziekgieterij|maastricht": {
+  "city": "Maastricht",
   "how": "source",
   "lat": 50.857152,
   "lon": 5.690318
@@ -595,6 +693,12 @@
  },
  "o j v koornbeurs|all": {
   "city": "All",
+  "how": "source",
+  "lat": 52.011753,
+  "lon": 4.3578
+ },
+ "o j v koornbeurs|delft": {
+  "city": "Delft",
   "how": "source",
   "lat": 52.011753,
   "lon": 4.3578
@@ -635,6 +739,12 @@
   "lat": 51.69,
   "lon": 5.31
  },
+ "pa podium azijnfabriek|den bosch": {
+  "city": "Den Bosch",
+  "how": "source",
+  "lat": 51.69,
+  "lon": 5.31
+ },
  "panama|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
@@ -643,6 +753,12 @@
  },
  "paradigm|all": {
   "city": "All",
+  "how": "source",
+  "lat": 53,
+  "lon": 7
+ },
+ "paradigm|groningen": {
+  "city": "Groningen",
   "how": "source",
   "lat": 53,
   "lon": 7
@@ -661,6 +777,12 @@
  },
  "patronaat|all": {
   "city": "All",
+  "how": "source",
+  "lat": 52.38,
+  "lon": 4.63
+ },
+ "patronaat|haarlem": {
+  "city": "Haarlem",
   "how": "source",
   "lat": 52.38,
   "lon": 4.63
@@ -690,8 +812,20 @@
   "lat": 51.45,
   "lon": 5.46
  },
+ "popei|eindhoven": {
+  "city": "Eindhoven",
+  "how": "source",
+  "lat": 51.45,
+  "lon": 5.46
+ },
  "poppodium grenswerk|all": {
   "city": "All",
+  "how": "source",
+  "lat": 51.371067,
+  "lon": 6.168374
+ },
+ "poppodium grenswerk|venlo": {
+  "city": "Venlo",
   "how": "source",
   "lat": 51.371067,
   "lon": 6.168374
@@ -780,6 +914,12 @@
   "lat": 51.92,
   "lon": 4.47
  },
+ "studio blendd rotterdam|rotterdam": {
+  "city": "Rotterdam",
+  "how": "source",
+  "lat": 51.92,
+  "lon": 4.47
+ },
  "supperclub cruise|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
@@ -811,6 +951,9 @@
   "miss": true
  },
  "tba vibes eindhoven|eindhoven": {
+  "miss": true
+ },
+ "tba wtc expo leeuwarden|": {
   "miss": true
  },
  "tba wtc expo leeuwarden|all": {
@@ -940,8 +1083,20 @@
   "lat": 52.16032,
   "lon": 4.510269
  },
+ "wibar|leiden": {
+  "city": "Leiden",
+  "how": "source",
+  "lat": 52.16032,
+  "lon": 4.510269
+ },
  "willemeen|all": {
   "city": "All",
+  "how": "source",
+  "lat": 51.984255,
+  "lon": 5.905299
+ },
+ "willemeen|arnhem": {
+  "city": "Arnhem",
   "how": "source",
   "lat": 51.984255,
   "lon": 5.905299
@@ -960,6 +1115,12 @@
  },
  "zeefgebouw|all": {
   "city": "All",
+  "how": "source",
+  "lat": 53.21217,
+  "lon": 6.537011
+ },
+ "zeefgebouw|groningen": {
+  "city": "Groningen",
   "how": "source",
   "lat": 53.21217,
   "lon": 6.537011
