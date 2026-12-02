@@ -911,6 +911,13 @@
   "lon": 4.9448487,
   "q": "Flevopark, Valentijnkade, Amsterdam"
  },
+ "flint theater|amersfoort": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.1595514,
+  "lon": 5.3928003,
+  "q": "Coninckstraat 60, Amersfoort"
+ },
  "fort bij vechten|bunnik": {
   "city": null,
   "how": "nominatim",
@@ -1210,6 +1217,10 @@
   "lat": 52.41154,
   "lon": 4.87756
  },
+ "ijsclub de magnusrijders|erp": {
+  "miss": true,
+  "t": 1796228684.6175206
+ },
  "ijzeren man|eindhoven": {
   "city": null,
   "how": "nominatim",
@@ -1248,6 +1259,13 @@
   "lat": 52.3726582,
   "lon": 4.8352937,
   "q": "Jan van Galenstraat, Jan van Galenstraat 315, Amsterdam"
+ },
+ "jasmin garden|sneek": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 53.0242986,
+  "lon": 5.6747357,
+  "q": "Graaf Adolfstraat 37A, Sneek"
  },
  "jimmy woo|amsterdam": {
   "city": "Amsterdam",
@@ -2435,6 +2453,13 @@
   "lon": 5.4422631,
   "q": "Waalkade, Tiel"
  },
+ "walibi holland|biddinghuizen": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.44109,
+  "lon": 5.7601203,
+  "q": "Spijkweg 30, Biddinghuizen"
+ },
  "warehouse elementenstraat|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
@@ -2453,6 +2478,13 @@
   "lat": 52.3959849,
   "lon": 4.8784789,
   "q": "Danzigerkade 1, 1013 AP Amsterdam, Amsterdam"
+ },
+ "werkspoorkathedraal|utrecht": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.1053854,
+  "lon": 5.080114,
+  "q": "Tractieweg 41, Utrecht"
  },
  "westermarkt|amsterdam": {
   "city": null,
@@ -2524,6 +2556,13 @@
   "how": "source",
   "lat": 51.984255,
   "lon": 5.905299
+ },
+ "wilminktheater en muziekcentrum enschede|enschede": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.2219189,
+  "lon": 6.8954201,
+  "q": "Noorderhagen 27, Enschede"
  },
  "worm|rotterdam": {
   "city": "Rotterdam",
