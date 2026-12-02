@@ -116,15 +116,27 @@ DANCE = re.compile(
     re.I)
 
 
-def is_dance(o):
-    """Rough check for dance events on mixed programmes (pop venues, festival sites)."""
+STRICT = re.compile(
+    r"techno|\bhouse\b|rave|\bdj\b|\bdjs\b|dj's|drum ?(&|and|n) ?bass|\bdnb\b|jungle|hardstyle|hardcore|trance"
+    r"|\bb2b\b|all ?night|disco|\bukg\b|garage|club ?night|clubnacht|electronic|elektronisch|amapiano|afrobeats?"
+    r"|awakenings|dekmantel|verknipt|dgtl|time ?warp|q-dance|soenda|into the woods|\bedm\b",
+    re.I)
+
+
+def is_dance(o, strict=False):
+    """Rough check for dance events. strict: only name/genre count (pop venues, whose
+    descriptions use words like 'dansen' and 'club' for any concert)."""
+    if strict:
+        parts = [o.get("name"), o.get("genre"), o.get("keywords")]
+        text = " ".join(json.dumps(x, ensure_ascii=False) if not isinstance(x, str) else x for x in parts if x)
+        return bool(STRICT.search(text))
     parts = [o.get("name"), o.get("description"), o.get("genre"), o.get("keywords"), o.get("additionalType")]
     text = " ".join(json.dumps(x, ensure_ascii=False) if not isinstance(x, str) else x for x in parts if x)
     return bool(DANCE.search(text))
 
 
 def to_event(o, src, page_url):
-    if src.get("dance_only") and not is_dance(o):
+    if src.get("dance_only") and not is_dance(o, strict=src.get("dance_only") == "strict"):
         return None
     st = parse_dt(o.get("startDate"))
     if not st:

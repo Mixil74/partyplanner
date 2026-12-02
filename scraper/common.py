@@ -1,4 +1,5 @@
 import hashlib
+import html
 import re
 import time
 import unicodedata
@@ -91,7 +92,7 @@ def make_event(**kw):
     else:
         end_date = start.date()
     ev = {
-        "title": (kw.get("title") or "").strip(),
+        "title": html.unescape(kw.get("title") or "").strip(),
         "date": start.date().isoformat(),
         "end_date": end_date.isoformat(),
         "start": start.isoformat(timespec="minutes") if kw.get("has_time", True) else None,

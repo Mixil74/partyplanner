@@ -36,7 +36,7 @@ ra:
 #   kind          club of festival (standaard voor deze bron)
 #   venue/city/lat/lon  standaardlocatie, handig voor clubsites
 #   venue_url     website van de zaal (wordt de hoofdlink bij een event)
-#   dance_only    alleen events met dance-woorden in titel/omschrijving (poppodia)
+#   dance_only    true: dance-woorden in titel/omschrijving; strict: alleen in titel/genre (poppodia)
 jsonld_sources:
   - name: Partyflock
     site: https://partyflock.nl
@@ -106,7 +106,7 @@ jsonld_sources:
     venue: Burgerweeshuis
     city: Deventer
     venue_url: https://www.burgerweeshuis.nl
-    dance_only: true
+    dance_only: strict
     follow: 'www\.burgerweeshuis\.nl/events/[^/?#]+/?$'
     always_follow: true
     max_details: 80
@@ -120,7 +120,7 @@ jsonld_sources:
     venue: De Helling
     city: Utrecht
     venue_url: https://dehelling.nl/agenda
-    dance_only: true
+    dance_only: strict
     listing_urls:
       - https://dehelling.nl/agenda
 
@@ -130,7 +130,7 @@ jsonld_sources:
     venue: Doornroosje
     city: Nijmegen
     venue_url: https://www.doornroosje.nl/agenda
-    dance_only: true
+    dance_only: strict
     follow: 'www\.doornroosje\.nl/event/[^/?#]+/?$'
     always_follow: true
     max_details: 80
@@ -144,7 +144,7 @@ jsonld_sources:
     venue: Effenaar
     city: Eindhoven
     venue_url: https://www.effenaar.nl/agenda
-    dance_only: true
+    dance_only: strict
     follow: 'www\.effenaar\.nl/agenda/[^/?#]+/?$'
     always_follow: true
     max_details: 80
@@ -158,7 +158,7 @@ jsonld_sources:
     venue: Fluor
     city: Amersfoort
     venue_url: https://fluor033.nl
-    dance_only: true
+    dance_only: strict
     follow: 'fluor033\.nl/programma/[^/?#]+/?$'
     always_follow: true
     max_details: 80
@@ -172,7 +172,7 @@ jsonld_sources:
     venue: Metropool
     city: Hengelo
     venue_url: https://www.metropool.nl/agenda
-    dance_only: true
+    dance_only: strict
     follow: 'www\.metropool\.nl/agenda/[^/?#]+/?$'
     always_follow: true
     max_details: 80
@@ -186,7 +186,7 @@ jsonld_sources:
     venue: Muziekgieterij
     city: Maastricht
     venue_url: https://www.muziekgieterij.nl
-    dance_only: true
+    dance_only: strict
     listing_urls:
       - https://www.muziekgieterij.nl
 
@@ -196,7 +196,7 @@ jsonld_sources:
     venue: Paard
     city: Den Haag
     venue_url: https://www.paard.nl
-    dance_only: true
+    dance_only: strict
     follow: 'www\.paard\.nl/event/[^/?#]+/?$'
     always_follow: true
     max_details: 80
