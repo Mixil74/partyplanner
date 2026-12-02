@@ -6,7 +6,9 @@ gives listing pages and, optionally, a regex for detail-page links to
 follow when the listing itself carries no JSON-LD.
 """
 import json
+import os
 import re
+import time
 from datetime import datetime, timedelta
 from urllib.parse import urljoin
 
@@ -153,43 +155,94 @@ def _expand(urls, days_ahead):
     return out
 
 
-def scrape_source(http, src, cfg, log):
-    horizon = datetime.now() + timedelta(days=cfg.get("days_ahead", 60))
+CACHE_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "detail_cache.json")
+
+
+def _load_cache():
+    try:
+        with open(CACHE_PATH, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def _save_cache(cache):
+    # Drop entries older than 30 days so the file doesn't grow forever.
+    cutoff = time.time() - 30 * 86400
+    cache = {k: v for k, v in cache.items() if v.get("t", 0) > cutoff}
+    with open(CACHE_PATH, "w", encoding="utf-8") as f:
+        json.dump(cache, f, ensure_ascii=False, separators=(",", ":"))
+
+
+def _links(soup, base, rx):
+    out = []
+    for a in soup.find_all("a", href=True):
+        full = urljoin(base, a["href"]).split("#")[0]
+        if rx.search(full) and full not in out:
+            out.append(full)
+    return out
+
+
+def scrape_source(http, src, cfg, log, cache=None):
+    cache = {} if cache is None else cache
+    horizon = datetime.now() + timedelta(days=src.get("days_ahead", cfg.get("days_ahead", 60)))
     yesterday = datetime.now() - timedelta(days=1)
     follow = re.compile(src["follow"]) if src.get("follow") else None
     max_details = src.get("max_details", 120)
     events, detail_urls = [], []
-    for url in _expand(src["listing_urls"], cfg.get("days_ahead", 60)):
+    listing = _expand(src["listing_urls"], cfg.get("days_ahead", 60))
+    expand = re.compile(src["listing_expand"]) if src.get("listing_expand") else None
+    i = 0
+    while i < len(listing):
+        url = listing[i]
+        i += 1
         try:
             html = http.get(url).text
         except Exception as e:  # noqa: BLE001
             log(f"{src['name']}: {url} mislukt: {e}")
             continue
         objs, soup = extract_events(html)
+        if expand:
+            for extra in _links(soup, url, expand):
+                if extra not in listing:
+                    listing.append(extra)
         for o in objs:
             ev = to_event(o, src, url)
             if ev:
                 events.append(ev)
         if follow:
-            for a in soup.find_all("a", href=True):
-                full = urljoin(url, a["href"]).split("#")[0]
-                if follow.search(full) and full not in detail_urls:
+            for full in _links(soup, url, follow):
+                if full not in detail_urls:
                     detail_urls.append(full)
         log(f"{src['name']}: {url}: {len(objs)} JSON-LD events, {len(detail_urls)} detaillinks tot nu toe")
 
     # Only visit detail pages when listings gave too little.
     if follow and detail_urls and (src.get("always_follow") or len(events) < 5):
-        for durl in detail_urls[:max_details]:
-            try:
-                objs, _ = extract_events(http.get(durl).text)
-            except Exception as e:  # noqa: BLE001
-                log(f"{src['name']}: detail {durl} mislukt: {e}")
+        ttl = src.get("detail_ttl_days", 3) * 86400
+        fetched = cached = 0
+        for durl in detail_urls:
+            hit = cache.get(durl)
+            if hit and time.time() - hit["t"] < ttl:
+                objs = hit["o"]
+                cached += 1
+            elif fetched < max_details:
+                try:
+                    objs, _ = extract_events(http.get(durl).text)
+                except Exception as e:  # noqa: BLE001
+                    log(f"{src['name']}: detail {durl} mislukt: {e}")
+                    continue
+                objs = objs[:1]  # first Event on a detail page is the page's own event
+                for o in objs:
+                    o.pop("description", None)  # keep the cache small
+                cache[durl] = {"t": time.time(), "o": objs}
+                fetched += 1
+            else:
                 continue
-            for o in objs[:1]:  # first Event on a detail page is the page's own event
+            for o in objs:
                 ev = to_event(o, src, durl)
                 if ev:
                     events.append(ev)
-        log(f"{src['name']}: {min(len(detail_urls), max_details)} detailpagina's bezocht")
+        log(f"{src['name']}: {len(detail_urls)} detaillinks, {fetched} opgehaald, {cached} uit cache")
 
     kept = [e for e in events if yesterday.date().isoformat() <= e["end_date"] and e["date"] <= horizon.date().isoformat()]
     log(f"{src['name']}: {len(kept)} events binnen de periode")
@@ -198,11 +251,13 @@ def scrape_source(http, src, cfg, log):
 
 def scrape(http, cfg, log):
     out = []
+    cache = _load_cache()
     for src in cfg.get("jsonld_sources", []):
         if src.get("enabled", True) is False:
             continue
         try:
-            out.extend(scrape_source(http, src, cfg, log))
+            out.extend(scrape_source(http, src, cfg, log, cache))
         except Exception as e:  # noqa: BLE001
             log(f"{src['name']}: onverwachte fout: {e}")
+    _save_cache(cache)
     return out

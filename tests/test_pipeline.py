@@ -95,3 +95,25 @@ def test_merge_same_party_from_two_sites():
     assert m["title"] == "Shelter: DVS1"  # RA wins
     assert {s["name"] for s in m["sources"]} == {"Resident Advisor", "Partyflock"}
     assert "X" in m["artists"]
+
+
+def test_listing_expand_and_detail_cache():
+    ev = {"@type": "Event", "additionalType": "https://schema.org/MusicFestival", "name": "Fest",
+          "startDate": f"{DS}T12:00:00+01:00", "endDate": (D + timedelta(days=1)).strftime("%Y-%m-%dT23:00:00+01:00"),
+          "description": "lang verhaal",
+          "location": {"@type": "Place", "name": "Ahoy", "address": {"addressLocality": "Rotterdam", "addressCountry": "NL"}}}
+    pages = {
+        "https://f.nl/provincies/": '<a href="/provincies/zuid-holland/">zh</a>',
+        "https://f.nl/provincies/zuid-holland/": '<a href="/festivals/fest/">f</a>',
+        "https://f.nl/festivals/fest/": f'<script type="application/ld+json">{json.dumps(ev)}</script>',
+    }
+    http = FakeHttp(pages)
+    src = {"name": "FTB", "kind": "festival", "listing_urls": ["https://f.nl/provincies/"],
+           "listing_expand": r"f\.nl/provincies/[^/]+/$", "follow": r"f\.nl/festivals/[^/]+/$", "always_follow": True}
+    cache = {}
+    evs = jsonld.scrape_source(http, src, {"days_ahead": 30}, print, cache)
+    assert [e["title"] for e in evs] == ["Fest"] and evs[0]["kind"] == "festival"
+    assert "description" not in cache["https://f.nl/festivals/fest/"]["o"][0]
+    http.pages.pop("https://f.nl/festivals/fest/")  # second run must come from cache
+    evs2 = jsonld.scrape_source(http, src, {"days_ahead": 30}, print, cache)
+    assert [e["title"] for e in evs2] == ["Fest"]

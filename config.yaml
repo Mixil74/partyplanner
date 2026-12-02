@@ -44,17 +44,18 @@ jsonld_sources:
     follow: 'partyflock\.nl/party/\d+'
     max_details: 200
 
-  # Uit: pagina's laden, maar zonder JSON-LD of herkenbare links. Heeft een eigen parser nodig.
+  # Provinciepagina's (alleen NL) -> festivalpagina's met JSON-LD.
+  # Detailpagina's worden 3 dagen gecachet in data/detail_cache.json.
   - name: Follow the Beat
-    enabled: false
     kind: festival
+    days_ahead: 365          # festivals plan je verder vooruit
     listing_urls:
-      - https://followthebeat.nl/agenda/festivals/edm
-      - https://followthebeat.nl/agenda/genre/techno/
-      - https://followthebeat.nl/agenda/genre/house/
-      - https://followthebeat.nl/agenda/genre/hardstyle/
-    follow: 'followthebeat\.nl/events/[^/]+/?$'
-    max_details: 150
+      - https://followthebeat.nl/provincies/
+    listing_expand: 'followthebeat\.nl/provincies/[^/]+/$'
+    follow: 'followthebeat\.nl/festivals/[^/]+/$'
+    always_follow: true
+    max_details: 250
+    detail_ttl_days: 3
 
   - name: Techno Airlines
     kind: club
@@ -67,12 +68,12 @@ jsonld_sources:
     follow: 'technoairlines\.com/event/[^/]+$'
     max_details: 150
 
-  # Uit: /agenda bestaat niet meer (404). Juiste url nog zoeken.
+  # Uit: agenda staat op /events.p, maar weigert verzoeken van GitHub (403).
   - name: DJGuide
     kind: club
     enabled: false
     listing_urls:
-      - https://www.djguide.nl/agenda
+      - https://www.djguide.nl/events.p
     follow: 'djguide\.nl/(event|party|feest)[^?#]*\d'
     max_details: 100
 
