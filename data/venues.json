@@ -488,6 +488,12 @@
   "lon": 4.8972075,
   "q": "Rembrandtplein 44, Amsterdam, Amsterdam"
  },
+ "club royal|rembrandtplein": {
+  "city": "Rembrandtplein",
+  "how": "source",
+  "lat": 52.37,
+  "lon": 4.9
+ },
  "club up|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
@@ -1410,6 +1416,13 @@
   "lon": 4.8833237,
   "q": "Leidseplein 15, Amsterdam"
  },
+ "levenslang|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3371354,
+  "lon": 4.9251157,
+  "q": "H.J.E. Wenckebachweg 48, Amsterdam"
+ },
  "limburgse peel|america": {
   "city": null,
   "how": "nominatim",
@@ -2057,6 +2070,10 @@
   "lat": 52.6177831,
   "lon": 4.7668959,
   "q": "Koelmalaan 350, Alkmaar"
+ },
+ "san francisco|": {
+  "miss": true,
+  "t": 1796316294.9605155
  },
  "saxion stage enschede|enschede": {
   "city": null,
@@ -2958,6 +2975,13 @@
   "lat": 52.383911,
   "lon": 4.9025604,
   "q": "Overhoeksplein, Nederland"
+ },
+ "|rembrandtplein": {
+  "city": null,
+  "how": "town",
+  "lat": 52.365988,
+  "lon": 4.8966112,
+  "q": "Rembrandtplein, Nederland"
  },
  "|reusel": {
   "city": null,
