@@ -910,6 +910,12 @@
   "lon": 4.761657,
   "q": "Koning Willem II weg 4, 't Zand"
  },
+ "filth|amsterdam": {
+  "city": "Amsterdam",
+  "how": "source",
+  "lat": 52.4,
+  "lon": 4.91
+ },
  "flevopark|amsterdam": {
   "city": null,
   "how": "nominatim",
