@@ -1318,6 +1318,12 @@
   "lon": 5.2816018,
   "q": "Klassenburgerstraat 5A, Beusichem"
  },
+ "k sjot|utrecht": {
+  "city": "Utrecht",
+  "how": "source",
+  "lat": 52.091465,
+  "lon": 5.11835
+ },
  "kaap oost|amsterdam": {
   "city": null,
   "how": "nominatim",
@@ -1524,6 +1530,12 @@
   "lat": 51.846097,
   "lon": 5.8691183,
   "q": "Merleyn, Nijmegen"
+ },
+ "mezrab|amsterdam": {
+  "city": "Amsterdam",
+  "how": "source",
+  "lat": 52.375937,
+  "lon": 4.927773
  },
  "mezz|all": {
   "city": "All",
