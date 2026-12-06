@@ -2152,6 +2152,10 @@
   "lon": 4.8171202,
   "q": "President Allendelaan 3, Amsterdam"
  },
+ "sneek centrum|sneek": {
+  "miss": true,
+  "t": 1796565053.5377252
+ },
  "sociaal centrum onderstroom|den haag": {
   "city": "Den Haag",
   "how": "source",
