@@ -2264,6 +2264,12 @@
   "lat": 51.92,
   "lon": 4.47
  },
+ "studio k|amsterdam": {
+  "city": "Amsterdam",
+  "how": "source",
+  "lat": 52.365238,
+  "lon": 4.936032
+ },
  "suikerunie|groningen": {
   "city": null,
   "how": "nominatim",
