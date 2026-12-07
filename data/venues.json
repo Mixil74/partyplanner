@@ -442,6 +442,12 @@
   "lon": 5.5296712,
   "q": "Verlengde Noordkade 10-12, Veghel"
  },
+ "club bollee|grebbeweg": {
+  "city": "Grebbeweg",
+  "how": "source",
+  "lat": 51.956794,
+  "lon": 5.583761
+ },
  "club holy moly|breda": {
   "city": null,
   "how": "nominatim",
@@ -467,6 +473,12 @@
   "how": "source",
   "lat": 52.366245,
   "lon": 4.891344
+ },
+ "club paard|den haag": {
+  "city": "Den Haag",
+  "how": "source",
+  "lat": 52.074738,
+  "lon": 4.307658
  },
  "club poema|drieharingstraat": {
   "city": "Drieharingstraat",
@@ -1569,6 +1581,12 @@
   "lat": 51.928572,
   "lon": 4.478262
  },
+ "moychay tea culture club|amsterdam": {
+  "city": "Amsterdam",
+  "how": "source",
+  "lat": 52.373351,
+  "lon": 4.879541
+ },
  "murmur|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
@@ -2296,6 +2314,12 @@
   "lon": 6.5624463,
   "q": "Hendrik Leemreizestraat 2, Lichtenvoorde"
  },
+ "tante toos|eindhoven": {
+  "city": "Eindhoven",
+  "how": "source",
+  "lat": 51.436654,
+  "lon": 5.480617
+ },
  "tba amsterdam netherlands|amsterdam": {
   "miss": true,
   "t": 1796226603.2830553
@@ -2307,6 +2331,10 @@
  "tba announced only to the ticket holders via email 48h before the event|amsterdam": {
   "miss": true,
   "t": 1796226604.648078
+ },
+ "tba frolic station|": {
+  "miss": true,
+  "t": 1796658644.428444
  },
  "tba iykyk|amsterdam": {
   "miss": true,
@@ -2876,6 +2904,13 @@
   "lat": 51.5126083,
   "lon": 4.774972,
   "q": "Galder, Nederland"
+ },
+ "|grebbeweg": {
+  "city": null,
+  "how": "town",
+  "lat": 52.0134519,
+  "lon": 5.5810276,
+  "q": "Grebbeweg, Nederland"
  },
  "|haaren": {
   "city": null,
