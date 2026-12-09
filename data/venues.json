@@ -465,6 +465,12 @@
   "miss": true,
   "t": 1796701440.6187847
  },
+ "club church|amsterdam": {
+  "city": "Amsterdam",
+  "how": "source",
+  "lat": 52.365206,
+  "lon": 4.885615
+ },
  "club holy moly|breda": {
   "city": null,
   "how": "nominatim",
@@ -1372,6 +1378,13 @@
   "lat": 52.1,
   "lon": 5.08
  },
+ "kadinsky cafe|amsterdam": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3741679,
+  "lon": 4.8937537,
+  "q": "Zoutsteeg 9-11 1012 LX Amsterdam, Amsterdam"
+ },
  "kashmir lounge|amsterdam": {
   "city": "Amsterdam",
   "how": "source",
@@ -1483,6 +1496,12 @@
   "lat": 51.4473267,
   "lon": 5.9625531,
   "q": "Peelheideweg 25, America"
+ },
+ "locael centraal|haarlem": {
+  "city": "Haarlem",
+  "how": "source",
+  "lat": 52.39,
+  "lon": 4.64
  },
  "lofi|amsterdam": {
   "city": "Amsterdam",
