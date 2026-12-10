@@ -1976,12 +1976,22 @@
   "lat": 52.07348,
   "lon": 4.332589
  },
+ "pixl club gebouw sff|eindhoven": {
+  "miss": true,
+  "t": 1796932605.1507738
+ },
  "pixl club|eindhoven": {
   "city": null,
   "how": "nominatim",
   "lat": 51.4449053,
   "lon": 5.4566909,
   "q": "Kastanjelaan 300, 5616LZ, Eindhoven, Eindhoven"
+ },
+ "pllek|amsterdam": {
+  "city": "Amsterdam",
+  "how": "source",
+  "lat": 52.399007,
+  "lon": 4.893369
  },
  "pong amsterdam|amsterdam": {
   "city": "Amsterdam",
@@ -2153,6 +2163,13 @@
   "lat": 51.9227208,
   "lon": 4.4792013,
   "q": "Coolsingel 40, Rotterdam"
+ },
+ "ruigenhoekse polder|groenekan": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.1303188,
+  "lon": 5.1306667,
+  "q": "Ruigenhoeksedijk 100, Groenekan"
  },
  "ruigoord|amsterdam": {
   "city": null,
@@ -2342,6 +2359,13 @@
   "how": "source",
   "lat": 52.365238,
   "lon": 4.936032
+ },
+ "sugarfactory|halfweg": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.3847389,
+  "lon": 4.7463907,
+  "q": "Kristalpromenade 7, Halfweg"
  },
  "suikerunie|groningen": {
   "city": null,
@@ -2573,6 +2597,13 @@
   "lat": 52.0991262,
   "lon": 5.1451664,
   "q": "Voorveldse Polder, Lo Bruntpad, Utrecht"
+ },
+ "vriezenveen centrum|vriezenveen": {
+  "city": null,
+  "how": "nominatim",
+  "lat": 52.4060642,
+  "lon": 6.6194678,
+  "q": "Vriezenveen centrum, Vriezenveen"
  },
  "w hotel amsterdam|amsterdam": {
   "city": "Amsterdam",
@@ -2973,6 +3004,13 @@
   "lon": 5.5810276,
   "q": "Grebbeweg, Nederland"
  },
+ "|groenekan": {
+  "city": null,
+  "how": "town",
+  "lat": 52.1234194,
+  "lon": 5.1513413,
+  "q": "Groenekan, Nederland"
+ },
  "|haaren": {
   "city": null,
   "how": "town",
@@ -3210,6 +3248,13 @@
   "lat": 51.6440771,
   "lon": 5.6557033,
   "q": "Volkel, Nederland"
+ },
+ "|vriezenveen": {
+  "city": null,
+  "how": "town",
+  "lat": 52.4086697,
+  "lon": 6.6148049,
+  "q": "Vriezenveen, Nederland"
  },
  "|wibautstraat 150 1091 watergraafsmeer amsterdam netherlands": {
   "miss": true,
