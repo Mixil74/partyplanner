@@ -1447,6 +1447,12 @@
   "lon": 4.5261954,
   "q": "Prinses Beatrixlaan 24, Rotterdam"
  },
+ "kronkel|nijmegen": {
+  "city": "Nijmegen",
+  "how": "source",
+  "lat": 51.843677,
+  "lon": 5.86286
+ },
  "laagravenseplas|nieuwegein": {
   "city": null,
   "how": "nominatim",
@@ -2030,6 +2036,12 @@
   "lon": 5.0928392,
   "q": "Veemarktstraat 44, Tilburg"
  },
+ "poppodium baroeg|rotterdam": {
+  "city": "Rotterdam",
+  "how": "source",
+  "lat": 51.876749,
+  "lon": 4.519074
+ },
  "poppodium de pul|uden": {
   "city": null,
   "how": "nominatim",
@@ -2470,6 +2482,12 @@
   "how": "source",
   "lat": 52.074545,
   "lon": 4.312215
+ },
+ "the hoxton|amsterdam": {
+  "city": "Amsterdam",
+  "how": "source",
+  "lat": 52.371819,
+  "lon": 4.887376
  },
  "the loft amsterdam|amsterdam": {
   "city": "Amsterdam",
