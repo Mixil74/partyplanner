@@ -484,6 +484,12 @@
   "lat": 52.36646,
   "lon": 4.89759
  },
+ "club laak|den haag": {
+  "city": "Den Haag",
+  "how": "source",
+  "lat": 52.06261,
+  "lon": 4.316296
+ },
  "club leidse|amsterdam": {
   "city": null,
   "how": "nominatim",
@@ -1154,6 +1160,12 @@
   "lat": 51.6369407,
   "lon": 5.6723444,
   "q": "Zeelandsedijk 34-A, Volkel"
+ },
+ "hemkade 48|amsterdam": {
+  "city": "Amsterdam",
+  "how": "source",
+  "lat": 52.373,
+  "lon": 4.892
  },
  "hemkade 48|zaandam": {
   "city": null,
